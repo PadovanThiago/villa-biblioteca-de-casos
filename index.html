@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>O que cada regime deixa saber · Biblioteca de casos do Projeto Villa</title>
+<meta name="description" content="151 crimes de Estado comparados pelo que aconteceu depois: quem revelou, o que custou a quem denunciou, se houve reconhecimento. Cada afirmação auditada, com fonte.">
+<link rel="icon" href="assets/villa-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Variable.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Italic-Variable.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Archivo";src:url("fonts/Archivo-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("fonts/CourierPrime-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("fonts/CourierPrime-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --amb-democracia:var(--verde-veneziana);
+  --amb-abriu:var(--ocre-texto);
+  --amb-fechado:var(--tinta);
+  --amb-refechou:var(--vermelho-naipe);
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{background:var(--papel);color:var(--tinta)}
+body{margin:0;font:var(--text-corpo-pequeno);font-family:var(--font-serif);-webkit-font-smoothing:antialiased}
+a{color:var(--verde-veneziana);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--espaco-5)}
+.rotulo{font:var(--text-rotulo);text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-suave)}
+.carimbo{font:var(--text-carimbo);color:var(--violeta-carimbo);letter-spacing:.04em}
+header.topo{border-bottom:1px solid var(--linha);padding:var(--espaco-4) 0}
+header.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--espaco-4)}
+header.topo img{height:20px;display:block}
+header.topo nav{display:flex;gap:var(--espaco-5);font:var(--text-ui)}
+header.topo nav a{color:var(--tinta);text-decoration:none}
+header.topo nav a:hover{text-decoration:underline}
+.capa{padding-top:var(--espaco-8);padding-bottom:var(--espaco-7)}
+.capa h1{font:var(--text-titulo-1);letter-spacing:-.5px;margin:var(--espaco-2) 0 var(--espaco-4);max-width:16ch}
+.capa .lead{font:var(--text-corpo);max-width:62ch;margin:0}
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:var(--espaco-7);border-top:1px solid var(--tinta)}
+.numeros div{padding:var(--espaco-4) var(--espaco-4) 0 0}
+.numeros b{display:block;font:var(--text-indice);font-variant-numeric:tabular-nums}
+.numeros span{font:var(--text-corpo-pequeno);color:var(--tinta-suave)}
+section{padding:var(--espaco-7) 0;border-top:1px solid var(--linha)}
+h2{font:var(--text-titulo-2);margin:var(--espaco-2) 0 var(--espaco-4)}
+h3{font:var(--text-titulo-3);margin:0 0 var(--espaco-2)}
+.intro{font:var(--text-corpo);max-width:66ch;margin:0 0 var(--espaco-5)}
+.ambientes{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--espaco-4);margin:var(--espaco-5) 0}
+.ambientes>div{border-top:4px solid;padding-top:var(--espaco-3)}
+.ambientes p{margin:var(--espaco-1) 0 0;color:var(--tinta-suave)}
+.graficos{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--espaco-6)}
+.grafico h3{font:600 20px/26px var(--font-serif);margin-bottom:var(--espaco-1)}
+.grafico p.sub{margin:0 0 var(--espaco-3);color:var(--tinta-suave)}
+.grafico svg{width:100%;height:auto;display:block;overflow:visible}
+.grafico svg text{font-family:var(--font-sans);font-size:12px;fill:var(--tinta)}
+.grafico svg .rot{fill:var(--tinta-suave)}
+.legenda{display:flex;flex-wrap:wrap;gap:var(--espaco-2) var(--espaco-4);margin-top:var(--espaco-3);font:500 13px/18px var(--font-sans)}
+.legenda i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.nota-grafico{margin-top:var(--espaco-5);max-width:70ch;color:var(--tinta-suave)}
+.filtros{display:flex;flex-wrap:wrap;gap:var(--espaco-3);align-items:end;margin-bottom:var(--espaco-5);font:var(--text-ui);font-family:var(--font-sans)}
+.filtros label{display:flex;flex-direction:column;gap:4px;font:500 13px/16px var(--font-sans);color:var(--tinta-suave)}
+.filtros select,.filtros input[type=search]{font:var(--text-ui);font-family:var(--font-sans);color:var(--tinta);background:var(--papel);border:1px solid var(--tinta-suave);border-radius:0;padding:8px 10px;min-width:180px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--espaco-2)}
+.chip{font:500 14px/20px var(--font-sans);border:1px solid var(--tinta-suave);background:var(--papel);color:var(--tinta);padding:7px 12px;cursor:pointer;border-radius:0;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.chip .ponto{width:10px;height:10px;display:inline-block}
+.check{flex-direction:row!important;align-items:center;gap:8px!important;font:500 14px/20px var(--font-sans)!important;color:var(--tinta)!important;padding-bottom:9px}
+.contagem{font:500 14px/20px var(--font-sans);color:var(--tinta-suave);margin-bottom:var(--espaco-3)}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--espaco-4)}
+.cartao{display:flex;flex-direction:column;gap:var(--espaco-2);text-align:left;background:var(--papel);border:1px solid var(--linha);border-top:4px solid;padding:var(--espaco-4);cursor:pointer;color:var(--tinta);font:inherit;border-radius:0}
+.cartao:hover{background:var(--papel-2)}
+.cartao h3{font:600 21px/26px var(--font-serif);margin:0}
+.cartao .meta{color:var(--tinta-suave);font:400 15px/22px var(--font-serif)}
+.cartao .resumo{font:400 15px/22px var(--font-serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.cartao .pe{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:var(--espaco-2)}
+.selo{font:700 11px/14px var(--font-sans);text-transform:uppercase;letter-spacing:.06em;padding:3px 6px;border:1px solid currentColor;white-space:nowrap}
+.barra-verif{display:flex;height:6px;width:96px;background:var(--linha)}
+.barra-verif span{display:block;height:100%}
+.verif-txt{font:500 12px/16px var(--font-sans);color:var(--tinta-suave)}
+.cls-SUPORTADO{background:var(--verde-veneziana)}
+.cls-IMPRECISO{background:var(--ocre-airbel)}
+.cls-INSUFICIENTE{background:var(--tinta-suave)}
+.cls-CONTRADITO{background:var(--vermelho-naipe)}
+dialog{border:0;padding:0;max-width:860px;width:calc(100% - 32px);max-height:calc(100vh - 32px);background:var(--papel);color:var(--tinta);border-radius:0;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(30,26,22,.55)}
+.ficha{padding:var(--espaco-6)}
+.ficha-topo{display:flex;justify-content:space-between;gap:var(--espaco-4);align-items:start}
+.fechar{font:var(--text-ui);font-family:var(--font-sans);background:none;border:1px solid var(--tinta-suave);color:var(--tinta);padding:6px 12px;cursor:pointer;border-radius:0}
+.ficha h2{margin-top:var(--espaco-2)}
+.ficha .resumo{font:var(--text-corpo);margin:0 0 var(--espaco-5)}
+.fatos{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--espaco-4) var(--espaco-6);margin:var(--espaco-5) 0;padding:var(--espaco-4) 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.fatos p{margin:4px 0 0}
+.linha-tempo{margin:var(--espaco-4) 0 var(--espaco-5)}
+.linha-tempo svg{width:100%;height:auto;display:block}
+.linha-tempo text{font-family:var(--font-sans);font-size:12px;fill:var(--tinta)}
+table.vit{border-collapse:collapse;width:100%;margin:var(--espaco-2) 0 var(--espaco-5);font:400 15px/22px var(--font-serif)}
+table.vit th,table.vit td{border-bottom:1px solid var(--linha);padding:6px 8px 6px 0;text-align:left;vertical-align:top}
+table.vit th{font:700 12px/16px var(--font-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-suave)}
+table.vit td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.fontes{padding-left:18px;margin:var(--espaco-2) 0 var(--espaco-5)}
+ul.fontes li{margin-bottom:6px}
+.tipo-fonte{font:700 11px/14px var(--font-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-suave);margin-left:6px}
+.afirm{border-left:4px solid;padding:var(--espaco-2) 0 var(--espaco-2) var(--espaco-4);margin:0 0 var(--espaco-4)}
+.afirm .cab{display:flex;gap:var(--espaco-2);align-items:center;flex-wrap:wrap}
+.afirm .txt{font:italic 400 16px/24px var(--font-serif);margin:6px 0}
+.afirm blockquote{margin:6px 0;padding:6px 10px;background:var(--papel-2);font:400 15px/22px var(--font-serif)}
+.afirm .obs{margin:4px 0;color:var(--tinta-suave)}
+.afirm .ajuste{margin:4px 0}
+.mapa-original{color:var(--tinta-suave);font-style:italic}
+.metodo{display:grid;grid-template-columns:2fr 1fr;gap:var(--espaco-6)}
+.metodo ol{padding-left:20px}
+.metodo li{margin-bottom:var(--espaco-2)}
+.leg-cls div{display:flex;gap:10px;align-items:baseline;margin-bottom:var(--espaco-3)}
+.leg-cls i{flex:none;width:12px;height:12px;display:inline-block;transform:translateY(1px)}
+footer{border-top:1px solid var(--tinta);padding:var(--espaco-6) 0 var(--espaco-8);color:var(--tinta-suave)}
+footer img{height:16px;opacity:.85}
+.vazio{padding:var(--espaco-6);text-align:center;color:var(--tinta-suave);border:1px dashed var(--linha)}
+@media (max-width:860px){
+  .capa h1{font-size:40px;line-height:44px}
+  .numeros,.ambientes{grid-template-columns:repeat(2,1fr)}
+  .graficos,.metodo,.fatos{grid-template-columns:1fr}
+  .ficha{padding:var(--espaco-5)}
+  header.topo nav{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a href="#" aria-label="Projeto Villa"><img src="assets/villa-wordmark.svg" alt="VILLA"></a>
+  <nav aria-label="Seções"><a href="#padroes">Padrões</a><a href="#casos">Casos</a><a href="#metodo">Método</a></nav>
+</div></header>
+
+<main>
+<div class="wrap capa">
+  <div class="carimbo">BIBLIOTECA DE CASOS · VERSÃO DE TESTE · <span id="data-gerado"></span></div>
+  <h1>O que cada regime deixa saber</h1>
+  <p class="lead">Todo governo tenta esconder os próprios crimes. Esta biblioteca compara 151 casos pelo que aconteceu depois. Mostra quem conseguiu revelar, o que aconteceu com quem denunciou e se o Estado reconheceu o que fez. Cada afirmação foi auditada e leva às fontes mais primárias que encontramos.</p>
+  <div class="numeros" id="numeros"></div>
+</div>
+
+<section id="padroes"><div class="wrap">
+  <div class="rotulo">Os quatro ambientes</div>
+  <h2>O mesmo crime, destinos diferentes</h2>
+  <p class="intro">Cada caso está num de quatro ambientes, conforme o regime que cometeu o crime e o que veio depois. Os gráficos contam os casos de cada ambiente. Onde a ficha não tem o dado com fonte, ele aparece como sem dado, e essa lacuna também é informação.</p>
+  <div class="ambientes" id="ambientes"></div>
+  <div class="graficos">
+    <div class="grafico"><h3>O Estado reconheceu?</h3><p class="sub">Desfecho oficial mais recente registrado na ficha</p><div id="g-rec"></div></div>
+    <div class="grafico"><h3>O que aconteceu com quem revelou</h3><p class="sub">Destino de quem trouxe o caso a público</p><div id="g-dest"></div></div>
+    <div class="grafico"><h3>Os arquivos hoje</h3><p class="sub">Acesso aos documentos do caso</p><div id="g-arq"></div></div>
+  </div>
+  <p class="nota-grafico">Uma ressalva sobre o tempo até a revelação. Nos regimes fechados ele costuma ser curto, porque o caso vem a público logo, mas por fora, com satélites, vazamentos e jornalistas estrangeiros. A diferença entre os ambientes aparece no que vem depois da revelação, e é isso que os três gráficos mostram.</p>
+</div></section>
+
+<section id="casos"><div class="wrap">
+  <div class="rotulo">Explorar</div>
+  <h2>Os casos</h2>
+  <div class="filtros">
+    <div><div class="rotulo" style="margin-bottom:6px">Ambiente</div><div class="chips" id="f-amb"></div></div>
+    <label>Categoria<select id="f-cat"><option value="">Todas</option></select></label>
+    <label>Conjunto comparável<select id="f-conj"><option value="">Todos</option></select></label>
+    <label>Buscar<input type="search" id="f-busca" placeholder="país, nome, palavra"></label>
+    <label class="check"><input type="checkbox" id="f-contra"> Só contraexemplos</label>
+  </div>
+  <div class="contagem" id="contagem" aria-live="polite"></div>
+  <div class="lista" id="lista"></div>
+</div></section>
+
+<section id="metodo"><div class="wrap metodo">
+  <div>
+    <div class="rotulo">Método</div>
+    <h2>Como cada caso foi verificado</h2>
+    <ol>
+      <li>O mapa inicial de casos foi escrito de memória, como hipótese de trabalho. Cada frase dele foi quebrada em afirmações separadas, uma por data, número, nome ou atribuição.</li>
+      <li>Cada afirmação foi conferida na web, abrindo a página da fonte. Documentos primários (relatórios oficiais, sentenças, leis, comissões da verdade, ONU, arquivos) vêm antes de trabalhos acadêmicos, que vêm antes da imprensa. Enciclopédias não contam como confirmação.</li>
+      <li>Toda afirmação traz o trecho literal da fonte, no idioma original, e o link da página. O texto original do mapa continua visível, para que se veja o que foi corrigido.</li>
+      <li>A ficha de dados de cada caso (anos, estimativas de vítimas, canal de revelação, destino de quem denunciou, reconhecimento, arquivos) só foi preenchida com o que tinha fonte. O resto ficou vazio de propósito.</li>
+    </ol>
+    <p>Limites desta versão. A auditoria foi feita em 19 de dezembro de 2026, com um teto de páginas consultadas por hora. Por isso muitas afirmações ficaram com uma única fonte ou como insuficientes, sempre com a indicação de onde conferir. Os enquadramentos (o ambiente de cada caso, os conjuntos e os contraexemplos) são leitura editorial do Projeto Villa e estão abertos a revisão. Os dados completos podem ser baixados em <a href="data/casos.json">data/casos.json</a>.</p>
+  </div>
+  <div class="leg-cls">
+    <div class="rotulo" style="margin-bottom:var(--espaco-3)">Classificação das afirmações</div>
+    <div><i class="cls-SUPORTADO"></i><span><b>Suportado.</b> Confirmado com fonte identificável e trecho literal.</span></div>
+    <div><i class="cls-IMPRECISO"></i><span><b>Impreciso.</b> Essencialmente certo, com data, número ou qualificador a corrigir. A correção aparece junto.</span></div>
+    <div><i class="cls-INSUFICIENTE"></i><span><b>Insuficiente.</b> Não foi possível confirmar nem refutar com fontes acessíveis. Indica onde conferir.</span></div>
+    <div><i class="cls-CONTRADITO"></i><span><b>Contradito.</b> Fonte confiável sobre o mesmo objeto diz o contrário.</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="assets/villa-wordmark.svg" alt="VILLA">
+  <p>Projeto Villa · Série Árvores · Conhecimento. Biblioteca em construção, em fase de teste. Correções e fontes melhores são bem-vindas.</p>
+</div></footer>
+
+<dialog id="ficha" aria-labelledby="ficha-titulo"><div class="ficha" id="ficha-corpo"></div></dialog>
+
+<script>
+(function(){
+'use strict';
+var AMB = {
+  democracia:{nome:'Democracia expôs', cor:'var(--amb-democracia)', desc:'O crime veio a público por instituições internas, como imprensa, tribunais, parlamento ou vítimas organizadas.'},
+  abriu:{nome:'Abriu-se', cor:'var(--amb-abriu)', desc:'Cometido por um regime fechado e só investigado depois de uma abertura ou transição.'},
+  fechado:{nome:'Seguiu fechado', cor:'var(--amb-fechado)', desc:'O regime responsável segue sem abertura. O que se sabe veio de fora, de vazamentos ou de quem fugiu.'},
+  refechou:{nome:'Fechou-se de novo', cor:'var(--amb-refechou)', desc:'Houve abertura, depois revertida. O que tinha sido reconhecido voltou a ser negado.'}
+};
+var ORDEM = ['democracia','abriu','fechado','refechou'];
+var CLS = {SUPORTADO:'Suportado', IMPRECISO:'Impreciso', INSUFICIENTE:'Insuficiente', CONTRADITO:'Contradito'};
+var REC_GRUPO = {desculpas:'reconheceu', lei:'reconheceu', indenizacao:'reconheceu', sentenca:'reconheceu', comissao:'reconheceu', memorial:'reconheceu', parcial:'parcial', negacao:'negou', nenhum:'negou'};
+var REC_TXT = {desculpas:'Pedido de desculpas', lei:'Lei', indenizacao:'Indenização', sentenca:'Sentença judicial', comissao:'Comissão oficial', memorial:'Memorial', parcial:'Reconhecimento parcial', negacao:'Negação oficial', nenhum:'Nenhum reconhecimento'};
+var DEST_GRUPO = {reconhecido:'seguro', sem_consequencia:'seguro', processado:'punido', preso:'punido', exilado:'punido', morto:'punido', misto:'misto'};
+var DEST_TXT = {reconhecido:'Reconhecido', sem_consequencia:'Sem consequência', processado:'Processado', preso:'Preso', exilado:'Exilado', morto:'Morto', misto:'Destino misto'};
+var ARQ_TXT = {abertos:'Abertos', parciais:'Parciais', lacrados:'Lacrados', destruidos:'Destruídos', desconhecido:'Desconhecido'};
+var CANAL_TXT = {imprensa:'imprensa', tribunal:'tribunal', parlamento:'parlamento', comissao:'comissão', arquivo:'arquivo', denunciante:'denunciante interno', ong:'ONG', vitimas:'vítimas', pesquisador:'pesquisador', estrangeiro:'fonte estrangeira', satelite:'satélite', vazamento:'vazamento', governo:'governo'};
+var FONTE_TXT = {relatorio_oficial:'relatório oficial', sentenca:'sentença', lei:'lei', comissao:'comissão', onu:'ONU', arquivo:'arquivo', base_dados:'base de dados', testemunho:'testemunho', academico:'acadêmico', imprensa:'imprensa'};
+
+var DADOS = null, CASOS = [], estado = {amb:{}, cat:'', conj:'', busca:'', contra:false};
+
+function el(tag, attrs, kids){
+  var e = document.createElement(tag);
+  if (attrs) for (var k in attrs){
+    if (k === 'text') e.textContent = attrs[k];
+    else if (k === 'class') e.className = attrs[k];
+    else if (k === 'style') e.setAttribute('style', attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  (kids || []).forEach(function(c){ if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return e;
+}
+function svgEl(tag, attrs){
+  var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+function linkSeguro(url, texto){
+  if (typeof url === 'string' && /^https:\/\//.test(url)) return el('a', {href:url, target:'_blank', rel:'noopener noreferrer', text:texto || url});
+  return el('span', {text:texto || ''});
+}
+function fmt(n){ return typeof n === 'number' ? n.toLocaleString('pt-BR') : (n == null ? '' : String(n)); }
+function norm(s){ return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+
+function numeros(){
+  var afs = 0, sup = 0, fontes = new Set();
+  CASOS.forEach(function(c){
+    c.afirmacoes.forEach(function(a){ afs++; if (a.classificacao === 'SUPORTADO') sup++; (a.fontes||[]).forEach(function(f){ fontes.add(f.url); }); });
+    c.fontes_primarias.forEach(function(f){ fontes.add(f.url); });
+  });
+  var box = document.getElementById('numeros');
+  [[CASOS.length,'casos em 12 categorias'],[afs,'afirmações auditadas'],[Math.round(100*sup/afs)+'%','confirmadas com trecho literal'],[fontes.size,'fontes únicas citadas']].forEach(function(p){
+    box.appendChild(el('div', null, [el('b', {text:fmt(p[0])}), el('span', {text:p[1]})]));
+  });
+  document.getElementById('data-gerado').textContent = (DADOS.gerado_em || '').split('-').reverse().join('.');
+}
+
+function ambientes(){
+  var box = document.getElementById('ambientes');
+  ORDEM.forEach(function(k){
+    var n = CASOS.filter(function(c){ return c.ambiente === k; }).length;
+    box.appendChild(el('div', {style:'border-color:' + AMB[k].cor}, [
+      el('div', {class:'rotulo', style:'color:' + AMB[k].cor, text:AMB[k].nome + ' · ' + n}),
+      el('p', {text:AMB[k].desc})
+    ]));
+  });
+}
+
+// Barras empilhadas a 100% por ambiente
+function grafico(alvo, chave, cats, cores, rotulos){
+  var W = 320, linhaH = 34, topo = 4, rotW = 118, bw = W - rotW;
+  var svg = svgEl('svg', {viewBox:'0 0 ' + W + ' ' + (topo + ORDEM.length * linhaH), role:'img'});
+  var desc = [];
+  ORDEM.forEach(function(amb, i){
+    var cs = CASOS.filter(function(c){ return c.ambiente === amb; });
+    var tot = cs.length, x = rotW, y = topo + i * linhaH;
+    var t = svgEl('text', {x:0, y:y + 15, class:'rot'}); t.textContent = AMB[amb].nome; svg.appendChild(t);
+    var partes = [];
+    cats.forEach(function(cat){
+      var n = cs.filter(function(c){ return chave(c) === cat; }).length;
+      if (!n) return;
+      var w = bw * n / tot;
+      var r = svgEl('rect', {x:x, y:y + 2, width:Math.max(w - 1, 0.5), height:18, fill:cores[cat]});
+      var tt = svgEl('title', {}); tt.textContent = AMB[amb].nome + ' · ' + rotulos[cat] + ': ' + n + ' de ' + tot; r.appendChild(tt);
+      svg.appendChild(r);
+      if (w > 22){ var tx = svgEl('text', {x:x + 4, y:y + 15, style:'fill:' + (cat === 'sem' ? 'var(--tinta)' : 'var(--papel)') + ';font-size:11px;font-weight:700'}); tx.textContent = n; svg.appendChild(tx); }
+      partes.push(rotulos[cat] + ' ' + n);
+      x += w;
+    });
+    desc.push(AMB[amb].nome + ': ' + partes.join(', '));
+  });
+  svg.setAttribute('aria-label', desc.join('. '));
+  var box = document.getElementById(alvo); box.appendChild(svg);
+  var leg = el('div', {class:'legenda'});
+  cats.forEach(function(cat){ leg.appendChild(el('span', null, [el('i', {style:'background:' + cores[cat] + (cat === 'sem' ? ';outline:1px solid var(--linha)' : '')}), rotulos[cat]])); });
+  box.appendChild(leg);
+}
+
+function graficos(){
+  grafico('g-rec', function(c){ var t = c.reconhecimento && c.reconhecimento.tipo; return REC_GRUPO[t] || 'sem'; },
+    ['reconheceu','parcial','negou','sem'],
+    {reconheceu:'var(--verde-veneziana)', parcial:'var(--ocre-airbel)', negou:'var(--vermelho-naipe)', sem:'var(--papel-2)'},
+    {reconheceu:'Reconheceu', parcial:'Em parte', negou:'Negou ou nada', sem:'Sem dado'});
+  grafico('g-dest', function(c){ return DEST_GRUPO[c.destino_denunciante] || 'sem'; },
+    ['seguro','misto','punido','sem'],
+    {seguro:'var(--verde-veneziana)', misto:'var(--ocre-airbel)', punido:'var(--vermelho-naipe)', sem:'var(--papel-2)'},
+    {seguro:'Reconhecido ou ileso', misto:'Misto', punido:'Processado, preso, exilado ou morto', sem:'Sem dado'});
+  grafico('g-arq', function(c){ var a = c.arquivos; return a === 'abertos' ? 'abertos' : a === 'parciais' ? 'parciais' : (a === 'lacrados' || a === 'destruidos') ? 'fechados' : 'sem'; },
+    ['abertos','parciais','fechados','sem'],
+    {abertos:'var(--verde-veneziana)', parciais:'var(--ocre-airbel)', fechados:'var(--vermelho-naipe)', sem:'var(--papel-2)'},
+    {abertos:'Abertos', parciais:'Parciais', fechados:'Lacrados ou destruídos', sem:'Desconhecido'});
+}
+
+function filtros(){
+  var chips = document.getElementById('f-amb');
+  ORDEM.forEach(function(k){
+    var b = el('button', {class:'chip', type:'button', 'aria-pressed':'false'}, [el('span', {class:'ponto', style:'background:' + AMB[k].cor}), AMB[k].nome]);
+    b.addEventListener('click', function(){ estado.amb[k] = !estado.amb[k]; b.setAttribute('aria-pressed', String(!!estado.amb[k])); render(); });
+    chips.appendChild(b);
+  });
+  var cats = [], conjs = [];
+  CASOS.forEach(function(c){ if (cats.indexOf(c.categoria) < 0) cats.push(c.categoria); if (conjs.indexOf(c.conjunto) < 0) conjs.push(c.conjunto); });
+  conjs.sort(function(a,b){ return a.localeCompare(b,'pt'); });
+  var sc = document.getElementById('f-cat'), sj = document.getElementById('f-conj');
+  cats.forEach(function(c){ sc.appendChild(el('option', {value:c, text:c})); });
+  conjs.forEach(function(c){ sj.appendChild(el('option', {value:c, text:c})); });
+  sc.addEventListener('change', function(){ estado.cat = sc.value; render(); });
+  sj.addEventListener('change', function(){ estado.conj = sj.value; render(); });
+  var bs = document.getElementById('f-busca');
+  bs.addEventListener('input', function(){ estado.busca = norm(bs.value); render(); });
+  var ct = document.getElementById('f-contra');
+  ct.addEventListener('change', function(){ estado.contra = ct.checked; render(); });
+}
+
+function barraVerif(c){
+  var tot = c.afirmacoes.length, wrap = el('span', {style:'display:flex;align-items:center;gap:8px'});
+  var b = el('span', {class:'barra-verif', 'aria-hidden':'true'});
+  ['SUPORTADO','IMPRECISO','INSUFICIENTE','CONTRADITO'].forEach(function(k){
+    var n = c.auditoria[k] || 0; if (n) b.appendChild(el('span', {class:'cls-' + k, style:'width:' + (100 * n / tot) + '%'}));
+  });
+  wrap.appendChild(b);
+  wrap.appendChild(el('span', {class:'verif-txt', text:(c.auditoria.SUPORTADO || 0) + ' de ' + tot + ' confirmadas'}));
+  return wrap;
+}
+
+function render(){
+  var ativos = ORDEM.filter(function(k){ return estado.amb[k]; });
+  var lista = CASOS.filter(function(c){
+    if (ativos.length && ativos.indexOf(c.ambiente) < 0) return false;
+    if (estado.cat && c.categoria !== estado.cat) return false;
+    if (estado.conj && c.conjunto !== estado.conj) return false;
+    if (estado.contra && !c.contraexemplo) return false;
+    if (estado.busca && norm(c.titulo + ' ' + c.pais_periodo + ' ' + (c.resumo || '') + ' ' + c.nota_mapa + ' ' + c.conjunto).indexOf(estado.busca) < 0) return false;
+    return true;
+  });
+  var box = document.getElementById('lista'); box.textContent = '';
+  document.getElementById('contagem').textContent = lista.length + (lista.length === 1 ? ' caso' : ' casos');
+  if (!lista.length){ box.appendChild(el('div', {class:'vazio', text:'Nenhum caso com esses filtros.'})); return; }
+  lista.forEach(function(c){
+    var cor = AMB[c.ambiente].cor;
+    var b = el('button', {class:'cartao', type:'button', style:'border-top-color:' + cor, 'aria-label':'Abrir ficha: ' + c.titulo}, [
+      el('div', {class:'rotulo', style:'color:' + cor, text:AMB[c.ambiente].nome + (c.contraexemplo ? ' · contraexemplo' : '')}),
+      el('h3', {text:c.titulo}),
+      el('div', {class:'meta', text:c.pais_periodo}),
+      el('p', {class:'resumo', text:c.resumo || c.nota_mapa}),
+      el('div', {class:'pe'}, [barraVerif(c), c.ja_publicado ? el('span', {class:'selo', style:'color:var(--violeta-carimbo)', text:'Ensaio publicado'}) : null])
+    ]);
+    b.addEventListener('click', function(){ location.hash = 'caso/' + c.id; });
+    box.appendChild(b);
+  });
+}
+
+function linhaTempo(c){
+  var marcos = [];
+  if (c.ano_inicio) marcos.push({ano:c.ano_inicio, rot:'Início'});
+  if (c.ano_fim && c.ano_fim !== c.ano_inicio) marcos.push({ano:c.ano_fim, rot:'Fim'});
+  if (c.ano_revelacao) marcos.push({ano:c.ano_revelacao, rot:'Vem a público'});
+  if (c.reconhecimento && c.reconhecimento.ano) marcos.push({ano:c.reconhecimento.ano, rot:REC_TXT[c.reconhecimento.tipo] || 'Reconhecimento'});
+  if (marcos.length < 2) return null;
+  var anos = marcos.map(function(m){ return m.ano; });
+  var a0 = Math.min.apply(null, anos), a1 = Math.max.apply(null, anos.concat([a0 + 1]));
+  var W = 760, H = 74, pad = 40, x = function(a){ return pad + (W - 2 * pad) * (a - a0) / (a1 - a0); };
+  var svg = svgEl('svg', {viewBox:'0 0 ' + W + ' ' + H, role:'img', 'aria-label':marcos.map(function(m){ return m.rot + ' ' + m.ano; }).join(', ')});
+  if (c.ano_inicio){
+    var fim = c.ano_fim || 2026;
+    svg.appendChild(svgEl('rect', {x:x(c.ano_inicio), y:30, width:Math.max(x(Math.min(fim, a1)) - x(c.ano_inicio), 3), height:8, fill:AMB[c.ambiente].cor}));
+  }
+  svg.appendChild(svgEl('line', {x1:pad, x2:W - pad, y1:34, y2:34, stroke:'var(--linha)', 'stroke-width':1}));
+  marcos.sort(function(p,q){ return p.ano - q.ano; });
+  var ultimo = -999, alto = true;
+  marcos.forEach(function(m){
+    var px = x(m.ano);
+    svg.appendChild(svgEl('circle', {cx:px, cy:34, r:5, fill:'var(--papel)', stroke:'var(--tinta)', 'stroke-width':2}));
+    alto = (px - ultimo < 110) ? !alto : true; ultimo = px;
+    var t = svgEl('text', {x:px, y:alto ? 16 : 62, 'text-anchor':'middle'}); t.textContent = m.rot + ' · ' + m.ano; svg.appendChild(t);
+  });
+  return el('div', {class:'linha-tempo'}, [svg]);
+}
+
+function abrir(id){
+  var c = CASOS.find(function(x){ return x.id === id; });
+  var dlg = document.getElementById('ficha'), corpo = document.getElementById('ficha-corpo');
+  if (!c){ if (dlg.open) dlg.close(); return; }
+  corpo.textContent = '';
+  var cor = AMB[c.ambiente].cor;
+  var fechar = el('button', {class:'fechar', type:'button', text:'Fechar'});
+  fechar.addEventListener('click', function(){ history.pushState('', document.title, location.pathname + location.search + '#casos'); dlg.close(); });
+  corpo.appendChild(el('div', {class:'ficha-topo'}, [
+    el('div', {class:'rotulo', style:'color:' + cor, text:AMB[c.ambiente].nome + (c.contraexemplo ? ' · contraexemplo' : '') + ' · ' + c.categoria}), fechar]));
+  corpo.appendChild(el('h2', {id:'ficha-titulo', text:c.titulo}));
+  corpo.appendChild(el('div', {class:'carimbo', style:'margin-bottom:var(--espaco-4)', text:c.pais_periodo.toUpperCase() + ' · CONJUNTO: ' + c.conjunto.toUpperCase()}));
+  corpo.appendChild(el('p', {class:'resumo', text:c.resumo || 'Ainda sem resumo verificado. O texto do mapa e a auditoria de cada afirmação estão abaixo.'}));
+  var lt = linhaTempo(c); if (lt) corpo.appendChild(lt);
+
+  var fatos = el('div', {class:'fatos'});
+  function fato(r, v){ if (v) fatos.appendChild(el('div', null, [el('div', {class:'rotulo', text:r}), el('p', {text:v})])); }
+  fato('Quem revelou', (c.quem_revelou || []).join(', ') + ((c.canal_revelacao||[]).length ? ' (' + c.canal_revelacao.map(function(k){ return CANAL_TXT[k] || k; }).join(', ') + ')' : ''));
+  fato('Destino de quem revelou', c.destino_denunciante ? (DEST_TXT[c.destino_denunciante] || c.destino_denunciante) + (c.destino_nota ? '. ' + c.destino_nota : '') : null);
+  fato('Reconhecimento oficial', c.reconhecimento ? (REC_TXT[c.reconhecimento.tipo] || '') + (c.reconhecimento.ano ? ', ' + c.reconhecimento.ano : '') + (c.reconhecimento.nota ? '. ' + c.reconhecimento.nota : '') : null);
+  fato('Arquivos', c.arquivos ? ARQ_TXT[c.arquivos] || c.arquivos : null);
+  if (fatos.childNodes.length) corpo.appendChild(fatos);
+
+  if (c.vitimas.length){
+    corpo.appendChild(el('div', {class:'rotulo', text:'Estimativas'}));
+    var tb = el('table', {class:'vit'});
+    tb.appendChild(el('thead', null, [el('tr', null, [el('th', {text:'Medida'}), el('th', {text:'Mínimo'}), el('th', {text:'Máximo'}), el('th', {text:'Fonte'})])]));
+    var body = el('tbody');
+    c.vitimas.forEach(function(v){
+      body.appendChild(el('tr', null, [el('td', {text:v.medida || ''}), el('td', {class:'num', text:fmt(v.min)}), el('td', {class:'num', text:fmt(v.max)}), el('td', null, [linkSeguro(v.url, v.fonte || 'fonte')])]));
+    });
+    tb.appendChild(body); corpo.appendChild(tb);
+  }
+  if (c.fontes_primarias.length){
+    corpo.appendChild(el('div', {class:'rotulo', text:'Fontes primárias e de referência'}));
+    var ul = el('ul', {class:'fontes'});
+    c.fontes_primarias.forEach(function(f){
+      ul.appendChild(el('li', null, [linkSeguro(f.url, f.titulo || f.url), f.ano ? ' (' + f.ano + ')' : '', el('span', {class:'tipo-fonte', text:FONTE_TXT[f.tipo] || f.tipo || ''})]));
+    });
+    corpo.appendChild(ul);
+  }
+  if (c.imagem_commons){
+    corpo.appendChild(el('p', null, ['Imagem de licença livre: ', linkSeguro(c.imagem_commons, 'Wikimedia Commons')]));
+  }
+  corpo.appendChild(el('h3', {style:'margin-top:var(--espaco-5)', text:'Auditoria das afirmações'}));
+  corpo.appendChild(el('p', {class:'mapa-original', text:'Texto original do mapa: ' + c.nota_mapa}));
+  c.afirmacoes.forEach(function(a){
+    var cl = a.classificacao, corCls = {SUPORTADO:'var(--verde-veneziana)', IMPRECISO:'var(--ocre-texto)', INSUFICIENTE:'var(--tinta-suave)', CONTRADITO:'var(--vermelho-naipe)'}[cl];
+    var box = el('div', {class:'afirm', style:'border-color:' + corCls}, [
+      el('div', {class:'cab'}, [el('span', {class:'selo', style:'color:' + corCls, text:CLS[cl] || cl}), a.tipo ? el('span', {class:'verif-txt', text:a.tipo}) : null]),
+      el('p', {class:'txt', text:'“' + (a.afirmacao || '') + '”'})
+    ]);
+    if (a.trecho) box.appendChild(el('blockquote', {text:'“' + a.trecho + '”'}));
+    if (a.o_que_dizem) box.appendChild(el('p', {class:'obs', text:a.o_que_dizem}));
+    if (a.ajuste) box.appendChild(el('p', {class:'ajuste'}, [el('b', {text:'Correção. '}), a.ajuste]));
+    var conf = a.conferencia || a.pendente;
+    if (conf) box.appendChild(el('p', {class:'obs'}, [el('b', {text:'A conferir. '}), conf]));
+    if ((a.fontes || []).length){
+      var fl = el('p', {class:'obs'}, [el('b', {text:'Fontes. '})]);
+      a.fontes.forEach(function(f, i){ if (i) fl.appendChild(document.createTextNode('; ')); fl.appendChild(linkSeguro(f.url, f.nome || f.url)); if (f.acesso) fl.appendChild(document.createTextNode(' (acesso ' + f.acesso + ')')); });
+      box.appendChild(fl);
+    }
+    corpo.appendChild(box);
+  });
+  if (!dlg.open) dlg.showModal();
+  corpo.scrollTop = 0; dlg.scrollTop = 0;
+}
+
+function rota(){
+  var m = location.hash.match(/^#caso\/([a-z0-9-]+)$/);
+  if (m) abrir(m[1]);
+  else { var d = document.getElementById('ficha'); if (d.open) d.close(); }
+}
+
+document.getElementById('ficha').addEventListener('close', function(){
+  if (/^#caso\//.test(location.hash)) history.pushState('', document.title, location.pathname + location.search + '#casos');
+});
+window.addEventListener('hashchange', rota);
+
+fetch('data/casos.json').then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+  DADOS = d; CASOS = d.casos;
+  numeros(); ambientes(); graficos(); filtros(); render(); rota();
+}).catch(function(){
+  document.getElementById('lista').appendChild(el('div', {class:'vazio', text:'Não foi possível carregar os dados.'}));
+});
+})();
+</script>
+</body>
+</html>
