@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Biblioteca interativa que compara 151 crimes de Estado pelo que aconteceu depois: quem revelou, o destino de quem denunciou, o reconhecimento oficial e o estado dos arquivos. Tem gráficos por tipo de regime, filtros, busca e uma ficha por caso com a auditoria de cada afirmação e links para as fontes. Lembra um banco de dados de memória histórica ou de justiça de transição.">
 <meta name="robots" content="noindex, nofollow">
 <title>O que cada regime deixa saber · Biblioteca de casos do Projeto Villa</title>
 <meta name="description" content="151 crimes de Estado comparados pelo que aconteceu depois: quem revelou, o que custou a quem denunciou, se houve reconhecimento. Cada afirmação auditada, com fonte.">
@@ -14,6 +15,8 @@
 @font-face{font-family:"Archivo";src:url("fonts/Archivo-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Courier Prime";src:url("fonts/CourierPrime-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Courier Prime";src:url("fonts/CourierPrime-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root[data-theme="dark"]{--papel:#1e1a16;--papel-2:#2a251f;--tinta:#f3ebdd;--tinta-suave:#b9ae9c;--linha:#4a4236;--ocre-texto:#d9b06a;--verde-veneziana:#8db07f;--sobre-verde:#1e1a16;--vermelho-naipe:#e0806a;--violeta-carimbo:#ada0e6}
+:root[data-theme="dark"] header.topo img,:root[data-theme="dark"] footer img{filter:invert(1)}
 :root{
   --amb-democracia:var(--verde-veneziana);
   --amb-abriu:var(--ocre-texto);
@@ -65,6 +68,7 @@ h3{font:var(--text-titulo-3);margin:0 0 var(--espaco-2)}
 .chip{font:500 14px/20px var(--font-sans);border:1px solid var(--tinta-suave);background:var(--papel);color:var(--tinta);padding:7px 12px;cursor:pointer;border-radius:0;display:inline-flex;align-items:center;gap:6px}
 .chip[aria-pressed=true]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
 .chip .ponto{width:10px;height:10px;display:inline-block}
+.filtros label,.filtros select,.filtros input[type=search]{max-width:100%}
 .check{flex-direction:row!important;align-items:center;gap:8px!important;font:500 14px/20px var(--font-sans)!important;color:var(--tinta)!important;padding-bottom:9px}
 .contagem{font:500 14px/20px var(--font-sans);color:var(--tinta-suave);margin-bottom:var(--espaco-3)}
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--espaco-4)}
@@ -92,8 +96,11 @@ dialog::backdrop{background:rgba(30,26,22,.55)}
 .fatos{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--espaco-4) var(--espaco-6);margin:var(--espaco-5) 0;padding:var(--espaco-4) 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
 .fatos p{margin:4px 0 0}
 .linha-tempo{margin:var(--espaco-4) 0 var(--espaco-5)}
-.linha-tempo svg{width:100%;height:auto;display:block}
-.linha-tempo text{font-family:var(--font-sans);font-size:12px;fill:var(--tinta)}
+.trilho{position:relative;height:14px;margin:0 7px;border-bottom:1px solid var(--linha)}
+.trilho .periodo{position:absolute;top:3px;height:8px}
+.trilho .marco{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border:2px solid var(--tinta);background:var(--papel);border-radius:50%}
+.marcos{list-style:none;padding:0;margin:var(--espaco-3) 0 var(--espaco-2);display:flex;flex-wrap:wrap;gap:var(--espaco-2) var(--espaco-5);font:500 14px/20px var(--font-sans)}
+.marcos b{font-variant-numeric:tabular-nums}
 table.vit{border-collapse:collapse;width:100%;margin:var(--espaco-2) 0 var(--espaco-5);font:400 15px/22px var(--font-serif)}
 table.vit th,table.vit td{border-bottom:1px solid var(--linha);padding:6px 8px 6px 0;text-align:left;vertical-align:top}
 table.vit th{font:700 12px/16px var(--font-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-suave)}
@@ -122,6 +129,8 @@ footer img{height:16px;opacity:.85}
   .graficos,.metodo,.fatos{grid-template-columns:1fr}
   .ficha{padding:var(--espaco-5)}
   header.topo nav{display:none}
+  .filtros>label,.filtros>div{width:100%}
+  .filtros select,.filtros input[type=search]{width:100%}
 }
 </style>
 </head>
@@ -362,36 +371,31 @@ function render(){
       el('p', {class:'resumo', text:c.resumo || c.nota_mapa}),
       el('div', {class:'pe'}, [barraVerif(c), c.ja_publicado ? el('span', {class:'selo', style:'color:var(--violeta-carimbo)', text:'Ensaio publicado'}) : null])
     ]);
-    b.addEventListener('click', function(){ location.hash = 'caso/' + c.id; });
+    b.addEventListener('click', function(){ location.hash = 'caso-' + c.id; });
     box.appendChild(b);
   });
 }
 
 function linhaTempo(c){
   var marcos = [];
-  if (c.ano_inicio) marcos.push({ano:c.ano_inicio, rot:'Início'});
-  if (c.ano_fim && c.ano_fim !== c.ano_inicio) marcos.push({ano:c.ano_fim, rot:'Fim'});
+  if (c.ano_inicio) marcos.push({ano:c.ano_inicio, rot:'Começa'});
+  if (c.ano_fim && c.ano_fim !== c.ano_inicio) marcos.push({ano:c.ano_fim, rot:'Termina'});
   if (c.ano_revelacao) marcos.push({ano:c.ano_revelacao, rot:'Vem a público'});
   if (c.reconhecimento && c.reconhecimento.ano) marcos.push({ano:c.reconhecimento.ano, rot:REC_TXT[c.reconhecimento.tipo] || 'Reconhecimento'});
   if (marcos.length < 2) return null;
-  var anos = marcos.map(function(m){ return m.ano; });
-  var a0 = Math.min.apply(null, anos), a1 = Math.max.apply(null, anos.concat([a0 + 1]));
-  var W = 760, H = 74, pad = 40, x = function(a){ return pad + (W - 2 * pad) * (a - a0) / (a1 - a0); };
-  var svg = svgEl('svg', {viewBox:'0 0 ' + W + ' ' + H, role:'img', 'aria-label':marcos.map(function(m){ return m.rot + ' ' + m.ano; }).join(', ')});
-  if (c.ano_inicio){
-    var fim = c.ano_fim || 2026;
-    svg.appendChild(svgEl('rect', {x:x(c.ano_inicio), y:30, width:Math.max(x(Math.min(fim, a1)) - x(c.ano_inicio), 3), height:8, fill:AMB[c.ambiente].cor}));
-  }
-  svg.appendChild(svgEl('line', {x1:pad, x2:W - pad, y1:34, y2:34, stroke:'var(--linha)', 'stroke-width':1}));
   marcos.sort(function(p,q){ return p.ano - q.ano; });
-  var ultimo = -999, alto = true;
-  marcos.forEach(function(m){
-    var px = x(m.ano);
-    svg.appendChild(svgEl('circle', {cx:px, cy:34, r:5, fill:'var(--papel)', stroke:'var(--tinta)', 'stroke-width':2}));
-    alto = (px - ultimo < 110) ? !alto : true; ultimo = px;
-    var t = svgEl('text', {x:px, y:alto ? 16 : 62, 'text-anchor':'middle'}); t.textContent = m.rot + ' · ' + m.ano; svg.appendChild(t);
-  });
-  return el('div', {class:'linha-tempo'}, [svg]);
+  var a0 = marcos[0].ano, a1 = Math.max(marcos[marcos.length - 1].ano, a0 + 1);
+  var pos = function(a){ return 100 * (a - a0) / (a1 - a0); };
+  var trilho = el('div', {class:'trilho', 'aria-hidden':'true'});
+  if (c.ano_inicio){
+    var fim = Math.min(c.ano_fim || a1, a1);
+    trilho.appendChild(el('span', {class:'periodo', style:'left:' + pos(c.ano_inicio) + '%;width:' + Math.max(pos(fim) - pos(c.ano_inicio), 0.8) + '%;background:' + AMB[c.ambiente].cor}));
+  }
+  marcos.forEach(function(m){ trilho.appendChild(el('span', {class:'marco', style:'left:' + pos(m.ano) + '%'})); });
+  var ol = el('ol', {class:'marcos'});
+  marcos.forEach(function(m){ ol.appendChild(el('li', null, [el('b', {text:String(m.ano)}), ' ' + m.rot])); });
+  var gap = c.defasagem;
+  return el('div', {class:'linha-tempo'}, [trilho, ol, gap != null ? el('p', {class:'verif-txt', text:'Entre o início e a revelação documentada: ' + gap + (gap === 1 ? ' ano.' : ' anos.')}) : null]);
 }
 
 function abrir(id){
@@ -463,13 +467,13 @@ function abrir(id){
 }
 
 function rota(){
-  var m = location.hash.match(/^#caso\/([a-z0-9-]+)$/);
+  var m = location.hash.match(/^#caso-([a-z0-9-]+)$/);
   if (m) abrir(m[1]);
   else { var d = document.getElementById('ficha'); if (d.open) d.close(); }
 }
 
 document.getElementById('ficha').addEventListener('close', function(){
-  if (/^#caso\//.test(location.hash)) history.pushState('', document.title, location.pathname + location.search + '#casos');
+  if (/^#caso-/.test(location.hash)) history.pushState('', document.title, location.pathname + location.search + '#casos');
 });
 window.addEventListener('hashchange', rota);
 
