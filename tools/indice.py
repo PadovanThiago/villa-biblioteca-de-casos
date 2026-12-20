@@ -41,7 +41,7 @@ def carregar(casos_json, pasta_cod):
     extra = {}
     for l in open(os.path.join(pasta_cod, "preenchimento-v1.jsonl")):
         if l.strip():
-            x = json.loads(l); extra[x["id"]] = x
+            x = json.loads(l); extra.setdefault(x["id"], {}).update(x)
     return casos, origem, extra
 
 
