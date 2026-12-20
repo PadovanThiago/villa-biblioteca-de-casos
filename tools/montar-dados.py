@@ -39,7 +39,7 @@ for c in base['casos']:
         'id': c['id'], 'titulo': c['titulo'], 'pais_periodo': c['pais_periodo'],
         'categoria': c['categoria'], 'conjunto': c['conjunto'], 'ambiente': c['ambiente'],
         'contraexemplo': c['contraexemplo'], 'ja_publicado': c['ja_publicado'],
-        'nota_mapa': c['nota_mapa'], 'resumo': fi.get('resumo'),
+        'nota_mapa': c['nota_mapa'], 'nota_enquadramento': c.get('nota_enquadramento'), 'marca': c.get('marca'), 'resumo': fi.get('resumo'),
         'ano_inicio': ai, 'ano_fim': fi.get('ano_fim'), 'ano_revelacao': ar, 'defasagem': defas,
         'canal_revelacao': fi.get('canal_revelacao') or [], 'quem_revelou': fi.get('quem_revelou') or [],
         'destino_denunciante': fi.get('destino_denunciante'), 'destino_nota': fi.get('destino_nota'),
@@ -49,7 +49,7 @@ for c in base['casos']:
         'auditoria': dict(cls), 'verificabilidade': round(cls.get('SUPORTADO', 0) / tot, 3) if tot else None,
     })
 conj = base['conjuntos']
-json.dump({'gerado_em': '2026-12-19', 'casos': casos, 'conjuntos': conj}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'gerado_em': '2026-12-20', 'casos': casos, 'conjuntos': conj}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(casos), 'casos;', sum(len(c['afirmacoes']) for c in casos), 'afirmações;', dict(problemas))
 print('sem ficha:', [c['id'] for c in casos if not c['resumo']])
 print('defasagem conhecida:', sum(c['defasagem'] is not None for c in casos))

@@ -22,6 +22,8 @@ seg = [json.loads(l) for l in open(os.path.join(sys.argv[2], "dupla-codificacao-
 pares = {d: [] for d in DIMS}
 discord = []
 for s in seg:
+    if s["id"] not in por_id:
+        continue
     a = notas(por_id[s["id"]], origem, extra.get(s["id"], {}))
     b = {"revelacao": ORIGEM.get(s["origem_revelacao"]),
          "seguranca": None if s["origem_revelacao"] == "externa" else DESTINO.get(s["destino"]),
