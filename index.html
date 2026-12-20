@@ -39,7 +39,8 @@ section{padding:var(--espaco-8) 0}
 /* Abertura */
 .abertura{min-height:calc(100svh - 44px);display:flex;flex-direction:column;justify-content:center;padding:var(--espaco-7) 0}
 .abertura h1{font:var(--text-titulo-1);font-size:clamp(40px,8vw,76px);line-height:1.02;letter-spacing:-1px;margin:var(--espaco-3) 0 var(--espaco-5);max-width:13ch}
-.abertura .lead{font:var(--text-corpo);font-size:clamp(19px,2.4vw,23px);line-height:1.45;max-width:34ch;margin:0}
+.abertura .lead-2{margin-top:var(--espaco-4)!important;color:var(--tinta-suave)}
+.abertura .lead{font:var(--text-corpo);font-size:clamp(19px,2.4vw,23px);line-height:1.45;max-width:36ch;margin:0}
 .desca{margin-top:var(--espaco-7);font:500 14px/20px var(--font-sans);color:var(--tinta-suave);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .desca span{display:inline-block;animation:desce 1.6s ease-in-out infinite}
 @keyframes desce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
@@ -168,7 +169,8 @@ footer img{height:16px;opacity:.85}
 <div class="wrap abertura">
   <div class="carimbo">BIBLIOTECA DE CASOS · PROJETO VILLA</div>
   <h1>O que cada regime deixa saber</h1>
-  <p class="lead">Todo governo comete crimes e tenta escondê-los. Juntamos <span id="n-casos">151</span> casos e perguntamos o que aconteceu depois.</p>
+  <p class="lead">Todo governo já cometeu crimes e tentou escondê-los. O que muda de um país para outro é o que vem depois.</p>
+  <p class="lead lead-2">Dá para se indignar em público? Dá para investigar? Dá para levar o próprio Estado ao tribunal? Juntamos <span id="n-casos">151</span> casos e fomos ver o que aconteceu depois de cada um.</p>
   <a class="desca" href="#historia">Role para começar <span aria-hidden="true">↓</span></a>
 </div>
 
@@ -305,12 +307,23 @@ function montarPassos(){
   var hjA = conta(com.filter(function(c){ var r = regimeDe(c, 'hoje'); return r != null && r >= 0.5; }));
   var hjF = conta(com.filter(function(c){ var r = regimeDe(c, 'hoje'); return r != null && r < 0.5; }));
   var movers = CASOS.filter(function(c){ var a = regimeDe(c, 'crime'), b = regimeDe(c, 'hoje'); return a != null && b != null && a < 0.5 && b >= 0.5; }).length;
+  var MAR = ['congo-de-leopoldo-ii','revolta-mau-mau','guerra-da-argelia','guerra-de-independencia-da-indonesia','coreia-sob-o-japao','herero-e-nama','fome-de-bengala','ilhas-chagos'];
+  var TERRA = ['tibete','chechenia','tartaros-da-crimeia','chechenos-e-inguches','circassianos','deportacoes-dos-paises-balticos','pacto-molotov-ribbentrop-e-os-paises-balticos','holodomor','asharshylyk','trabalho-forcado-em-xinjiang','controle-de-natalidade-em-xinjiang','internatos-tibetanos','arquivos-da-policia-de-xinjiang','genocidio-armenio','coreanos-sovieticos','crimeia-e-donbas'];
+  var NUC = ['testes-no-saara-e-na-polinesia','semipalatinsk','lop-nur','punggye-ri','ilhas-marshall-e-os-downwinders','maralinga'];
+  var deDentro = function(c){ var i = IDXC[c.id]; return i && i.dims.revelacao === 1; };
+  var nDentro = CASOS.filter(deDentro).length;
+  var mar = conta(MAR.map(function(id){ return PORID[id]; }).filter(function(c){ return c && destinoDe(c) !== 'semnota'; }));
+  var ter = conta(TERRA.map(function(id){ return PORID[id]; }).filter(function(c){ return c && destinoDe(c) !== 'semnota'; }));
   PASSOS = [
-    {layout:'todos', cor:false, txt:['São ' + CASOS.length + ' crimes de Estado. Genocídios, testes nucleares, fomes, experimentos com pessoas, desaparecimentos e censura, em todos os continentes.', 'Cada ponto é um caso.']},
-    {layout:'todos', cor:true, txt:['Para cada um fizemos quatro perguntas. Quem contou a verdade era de dentro do país? Quem contou ficou seguro? O Estado admitiu? Os arquivos estão abertos?', 'Com as respostas, cada caso ganha uma cor.']},
+    {layout:'todos', cor:false, txt:['Mapeamos ' + CASOS.length + ' crimes de Estado. Genocídios, testes nucleares, fomes, experimentos com pessoas, desaparecimentos e censura, em todos os continentes.', 'Cada ponto é um caso.']},
+    {layout:'todos', cor:true, txt:['Para saber o que veio depois, fizemos quatro perguntas a cada caso. Quem contou a verdade era de dentro do país? Quem contou ficou seguro? O Estado admitiu? Os arquivos estão abertos?', 'Com as respostas, cada ponto ganha uma cor.']},
+    {layout:'todos', cor:true, destaque:deDentro, txt:['Repare num paradoxo. Os crimes de Estado mais conhecidos do mundo costumam ser os de países que deixaram investigar.', 'Sabemos de My Lai, da tortura da CIA e dos campos britânicos no Quênia porque jornalistas, juízes e historiadores desses mesmos países abriram os porões. Os <b>' + nDentro + '</b> pontos em destaque foram revelados por gente de dentro.']},
+    {layout:'imperios', cor:true, grupos:[['mar', 'Impérios pelo mar', MAR], ['terra', 'Impérios por terra', TERRA]], txt:['Com o colonialismo acontece o mesmo. Em 1960 a ONU passou a chamar de colônia o território separado por mar do país que o governa.', 'Impérios que cresceram por terra, como o russo, o chinês e o otomano, chamaram os povos conquistados de províncias internas, e seus crimes ficaram fora do mapa colonial. Dos impérios pelo mar, a verdade veio à tona em <b>' + mar.a + ' de ' + mar.n + '</b> casos. Dos impérios por terra, em <b>' + ter.a + ' de ' + ter.n + '</b>.']},
+    {layout:'imperios', cor:true, grupos:[['nuc', 'Testes nucleares na terra dos outros', NUC]], txt:['Até as bombas atômicas foram testadas na terra dos outros. A França no Saara e na Polinésia, os Estados Unidos nas Ilhas Marshall, o Reino Unido na Austrália, a União Soviética no Cazaquistão e a China na terra dos uigures.', 'Quem morava perto raramente foi avisado. As vítimas só foram ouvidas quando houve imprensa e tribunais livres, ou uma janela de abertura, como no Cazaquistão do fim da União Soviética.']},
     {layout:'crime', cor:true, txt:['Agora separamos os casos pelo regime do país na época do crime, medido por índices internacionais de democracia.', 'Onde havia democracia, a verdade veio à tona em <b>' + epA.a + ' de ' + epA.n + '</b> casos. Onde não havia, em <b>' + epF.a + ' de ' + epF.n + '</b>.']},
-    {layout:'hoje', cor:true, mover:true, txt:['Alguns desses países se abriram depois, como Alemanha, Argentina, Chile, Coreia do Sul e Taiwan.', 'Separando pelo regime de hoje, os <b>' + movers + '</b> casos marcados mudam de lado e levam a verdade junto.']},
+    {layout:'hoje', cor:true, mover:true, txt:['Alguns desses países se abriram depois, como Alemanha, Argentina, Chile, Coreia do Sul e Taiwan.', 'Separando pelo regime de hoje, os <b>' + movers + '</b> casos marcados mudam de lado e levam a verdade junto. A abertura chegou antes da verdade.']},
     {layout:'hoje', cor:true, foco:'fechado', txt:['Onde o regime segue fechado, a verdade veio à tona em só <b>' + hjF.a + ' de ' + hjF.n + '</b> casos, a maioria revelada na breve abertura soviética do fim dos anos 1980.', 'O resto se sabe por fora, por vazamentos, satélites ou quem fugiu. Onde o país é aberto hoje, são <b>' + hjA.a + ' de ' + hjA.n + '</b>.']},
+    {layout:'hoje', cor:true, txt:['Diante disso, há dois erros comuns. Um usa as provas que as democracias abriram para tratar o Ocidente como único culpado e poupa quem proíbe qualquer investigação. O outro imita os autocratas e quer calar a pesquisa incômoda em casa.', 'A saída é se indignar com o crime e proteger quem investiga, em qualquer regime.']},
     {layout:'hoje', cor:true, txt:['Toque em qualquer ponto para abrir o caso, com as respostas e as fontes de cada afirmação.', 'Ou compare casos parecidos logo abaixo.']}
   ];
   var box = document.getElementById('passos');
@@ -336,14 +349,18 @@ var ORD_DEST = {aberta:0, parte:1, escondida:2, semnota:3};
 function layout(i){
   var p = PASSOS[i], box = document.getElementById('pontos'), W = box.clientWidth;
   var mobile = W < 520, palcoH = document.getElementById('palco').clientHeight;
-  var d = mobile ? 11 : 17, gap = mobile ? 4 : 6, pitch = d + gap;
+  var poucos = p.layout === 'imperios';
+  var d = poucos ? (mobile ? 20 : 28) : (mobile ? 11 : 17), gap = poucos ? (mobile ? 6 : 8) : (mobile ? 4 : 6), pitch = d + gap;
   box.style.setProperty('--d', d + 'px');
   ROT.forEach(function(r){ r.remove(); }); ROT = [];
   var ordem = CASOS.slice();
   if (p.cor) ordem.sort(function(a, b){ return ORD_DEST[destinoDe(a)] - ORD_DEST[destinoDe(b)] || norm(a.titulo).localeCompare(norm(b.titulo)); });
   var grupos;
   if (p.layout === 'todos') grupos = [{id:'todos', casos:ordem}];
-  else {
+  else if (p.layout === 'imperios'){
+    grupos = p.grupos.map(function(g){ return {id:g[0], nome:g[1], casos:ordem.filter(function(c){ return g[2].indexOf(c.id) >= 0; })}; });
+    grupos.fora = ordem.filter(function(c){ return !p.grupos.some(function(g){ return g[2].indexOf(c.id) >= 0; }); });
+  } else {
     var m = p.layout;
     grupos = [
       {id:'aberto', nome:m === 'crime' ? 'Mais aberto na época' : 'Mais aberto hoje', casos:ordem.filter(function(c){ var r = regimeDe(c, m); return r != null && r >= 0.5; })},
@@ -362,7 +379,7 @@ function layout(i){
       b.style.transform = 'translate(' + (x0 + col * pitch) + 'px,' + (topoRot + row * pitch) + 'px)';
       maxH = Math.max(maxH, topoRot + row * pitch + d);
       var dest = destinoDe(c);
-      b.className = 'pt' + (p.cor ? ' ' + dest : '') + (p.mover && regimeDe(c, 'crime') != null && regimeDe(c, 'crime') < 0.5 && regimeDe(c, 'hoje') >= 0.5 ? ' moveu' : '') + (p.foco && p.foco !== g.id ? ' apagado' : '');
+      b.className = 'pt' + (p.cor ? ' ' + dest : '') + (p.mover && regimeDe(c, 'crime') != null && regimeDe(c, 'crime') < 0.5 && regimeDe(c, 'hoje') >= 0.5 ? ' moveu' : '') + ((p.foco && p.foco !== g.id) || (p.destaque && !p.destaque(c)) ? ' apagado' : '');
     });
     if (g.nome){
       var com = g.casos.filter(function(c){ return destinoDe(c) !== 'semnota'; });
