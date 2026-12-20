@@ -1,6 +1,6 @@
 # Livro de códigos do Índice de Memória Aberta
 
-Versão 0.2, 20/12/2026. Rascunho para revisão de Thiago.
+Versão 0.3, 20/12/2026. Rascunho para revisão de Thiago.
 
 Este documento diz como cada caso da biblioteca recebe a sua nota e como o regime político de cada país é medido. Quem tiver este texto e os dados deve chegar aos mesmos números sem precisar perguntar nada a quem os calculou. Quando uma regra mudar, a versão sobe e a mudança fica registrada no fim.
 
@@ -38,7 +38,7 @@ Pergunta: o que aconteceu com quem revelou?
 | 0,5 | `misto`, `processado` |
 | 0 | `preso`, `exilado`, `morto` |
 
-Quando várias pessoas revelaram, vale o destino da pessoa ou grupo cuja revelação foi decisiva. Se o destino variou ao longo do tempo (processado e depois reconhecido), vale o estado em dezembro de 2026, e a nota registra a trajetória. Hoje este campo está vazio em 85 dos 151 casos, por isso ele é a prioridade da rodada de preenchimento.
+Quando várias pessoas revelaram, vale o destino da pessoa ou grupo cuja revelação foi decisiva. Quando não há denunciante individual, vale o destino do grupo ou da instituição do país que revelou (associação de vítimas, redação, comissão). Se a revelação foi só estrangeira, a dimensão fica vazia, porque não houve ninguém de dentro exposto a represália. Se o destino variou ao longo do tempo (processado e depois reconhecido), vale o estado em dezembro de 2026, e a nota registra a trajetória. Hoje este campo está vazio em 85 dos 151 casos, por isso ele é a prioridade da rodada de preenchimento.
 
 ### 2.3 Reconhecimento oficial
 
@@ -116,4 +116,5 @@ Um exemplo do problema já aparece nos dados. No V-Dem 16, o índice de democrac
 ## 7. Registro de mudanças
 
 - 0.1 (20/12/2026). Primeira versão.
+- 0.3 (20/12/2026). Regra para casos sem denunciante individual; primeira codificação de `origem_revelacao` em `codificacao/origem-revelacao-v1.csv`.
 - 0.2 (20/12/2026). Fontes do Freedom House definidas; script `tools/regime.py` gera `dados-regime/regime.csv`.
