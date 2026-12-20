@@ -132,12 +132,35 @@ footer img{height:16px;opacity:.85}
   .filtros>label,.filtros>div{width:100%}
   .filtros select,.filtros input[type=search]{width:100%}
 }
+
+/* Índice de Memória Aberta */
+.pesos{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--espaco-4);margin:var(--espaco-4) 0 var(--espaco-5);font:500 13px/18px var(--font-sans)}
+.pesos label{display:flex;flex-direction:column;gap:4px}
+.pesos input{width:100%;accent-color:var(--verde-veneziana)}
+.pesos output{color:var(--tinta-suave)}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--espaco-6);margin-bottom:var(--espaco-6)}
+.idx-grid svg{width:100%;height:auto;display:block;overflow:visible}
+.idx-grid svg text{font-family:var(--font-sans);font-size:12px;fill:var(--tinta)}
+.idx-grid svg .rot{fill:var(--tinta-suave)}
+.idx-grid svg .grade{stroke:var(--linha);stroke-width:1}
+.idx-grid svg .ponto{fill:var(--verde-veneziana);fill-opacity:.75;stroke:var(--papel);stroke-width:2}
+.idx-grid svg .ponto:hover,.idx-grid svg .ponto:focus{fill-opacity:1;stroke:var(--tinta);outline:none}
+.idx-grid svg .mediana{stroke:var(--tinta);stroke-width:2}
+.idx-grid h3{font:600 20px/26px var(--font-serif);margin-bottom:var(--espaco-1)}
+.idx-grid p.sub{margin:0 0 var(--espaco-3);color:var(--tinta-suave)}
+.dica{position:fixed;pointer-events:none;background:var(--tinta);color:var(--papel);font:500 13px/18px var(--font-sans);padding:6px 9px;border-radius:4px;max-width:260px;z-index:20;display:none}
+.rho{font:600 15px/22px var(--font-sans);margin:0 0 var(--espaco-3)}
+.idx-notas{max-width:72ch;color:var(--tinta-suave)}
+.idx-notas table{border-collapse:collapse;margin:var(--espaco-2) 0 var(--espaco-4);font:500 13px/18px var(--font-sans);color:var(--tinta)}
+.idx-notas td,.idx-notas th{border-bottom:1px solid var(--linha);padding:4px 14px 4px 0;text-align:left}
+.dims-caso{display:flex;flex-wrap:wrap;gap:var(--espaco-2) var(--espaco-4);font:500 13px/18px var(--font-sans);margin:var(--espaco-2) 0 var(--espaco-4)}
+@media (max-width:760px){.pesos{grid-template-columns:1fr 1fr}.idx-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="topo"><div class="wrap">
   <a href="#" aria-label="Projeto Villa"><img src="assets/villa-wordmark.svg" alt="VILLA"></a>
-  <nav aria-label="Seções"><a href="#padroes">Padrões</a><a href="#casos">Casos</a><a href="#metodo">Método</a></nav>
+  <nav aria-label="Seções"><a href="#padroes">Padrões</a><a href="#indice">Índice</a><a href="#casos">Casos</a><a href="#metodo">Método</a></nav>
 </div></header>
 
 <main>
@@ -159,6 +182,25 @@ footer img{height:16px;opacity:.85}
     <div class="grafico"><h3>Os arquivos hoje</h3><p class="sub">Acesso aos documentos do caso</p><div id="g-arq"></div></div>
   </div>
   <p class="nota-grafico">Uma ressalva sobre o tempo até a revelação. Nos regimes fechados ele costuma ser curto, porque o caso vem a público logo, mas por fora, com satélites, vazamentos e jornalistas estrangeiros. A diferença entre os ambientes aparece no que vem depois da revelação, e é isso que os três gráficos mostram.</p>
+</div></section>
+
+<section id="indice"><div class="wrap">
+  <div class="rotulo">Índice de Memória Aberta · versão preliminar</div>
+  <h2>Quanto da verdade chegou ao público</h2>
+  <p class="intro">Cada caso recebe uma nota de 0 a 100 em quatro dimensões: se a verdade veio de dentro do país, se quem revelou ficou seguro, se o Estado reconheceu o crime e se os arquivos estão abertos. O regime de cada país é medido por fora da biblioteca, pela posição relativa no V-Dem e no Freedom House (0 é o país mais fechado do mundo naquele ano, 1 o mais aberto). Mude os pesos para ver se o padrão depende deles.</p>
+  <div class="pesos" id="pesos"></div>
+  <p class="rho" id="rho" aria-live="polite"></p>
+  <div class="idx-grid">
+    <div><h3>Índice por ambiente</h3><p class="sub">Cada ponto é um caso. O traço marca a mediana.</p><div id="g-faixa"></div></div>
+    <div><h3>Índice e regime de hoje</h3><p class="sub">Regime do Estado responsável em 2025, medido de fora.</p><div id="g-disp"></div></div>
+    <div><h3>Pelo regime da época do crime</h3><p class="sub">Chance acumulada de reconhecimento pleno (desculpas, lei, indenização ou sentença), em anos desde o crime.</p><div id="g-km-crime"></div></div>
+    <div><h3>Pelo regime de hoje</h3><p class="sub">A mesma curva, separando os Estados pelo regime em 2025.</p><div id="g-km-hoje"></div></div>
+  </div>
+  <div class="idx-notas" id="idx-notas">
+    <p>O que os dados mostram. O regime em que o crime foi cometido quase não muda a chance de reconhecimento nas primeiras décadas. O regime que o país tem depois muda tudo. Democracias também cometeram crimes graves, e o que as separa dos regimes fechados é o que acontece com a memória.</p>
+    <p>Limites. As curvas comparam só o terço mais aberto e o terço mais fechado dos regimes e param em 60 anos, porque depois disso restam poucos casos em observação. Um segundo codificador independente refez 40 casos sorteados, e a concordância (kappa de Cohen) está abaixo. A segurança de quem revelou é a dimensão mais frágil. O índice da Economist Intelligence Unit ainda não entrou. Para Brasil e África do Sul o V-Dem nunca é usado sozinho, e as divergências entre as fontes ficam marcadas na ficha.</p>
+    <table><thead><tr><th>Dimensão</th><th>Kappa</th></tr></thead><tbody id="kappa"></tbody></table>
+  </div>
 </div></section>
 
 <section id="casos"><div class="wrap">
@@ -202,6 +244,7 @@ footer img{height:16px;opacity:.85}
   <p>Projeto Villa · Série Árvores · Conhecimento. Biblioteca em construção, em fase de teste. Correções e fontes melhores são bem-vindas.</p>
 </div></footer>
 
+<div class="dica" id="dica" role="tooltip"></div>
 <dialog id="ficha" aria-labelledby="ficha-titulo"><div class="ficha" id="ficha-corpo"></div></dialog>
 
 <script>
@@ -420,6 +463,15 @@ function abrir(id){
   fato('Reconhecimento oficial', c.reconhecimento ? (REC_TXT[c.reconhecimento.tipo] || '') + (c.reconhecimento.ano ? ', ' + c.reconhecimento.ano : '') + (c.reconhecimento.nota ? '. ' + c.reconhecimento.nota : '') : null);
   fato('Arquivos', c.arquivos ? ARQ_TXT[c.arquivos] || c.arquivos : null);
   if (fatos.childNodes.length) corpo.appendChild(fatos);
+  var ix = IDXC[c.id];
+  if (ix){
+    var n = notaCaso(ix);
+    corpo.appendChild(el('div', {class:'rotulo', text:'Índice de Memória Aberta' + (n == null ? ': sem nota (menos de três dimensões)' : ': ' + Math.round(n))}));
+    var dd = el('div', {class:'dims-caso'});
+    DIMS.forEach(function(d){ var v = ix.dims[d]; dd.appendChild(el('span', {text:DIM_TXT[d] + ': ' + (v == null ? 'sem dado' : String(v).replace('.', ','))})); });
+    ix.estados.forEach(function(e){ if (e.hoje != null) dd.appendChild(el('span', {text:'Regime de ' + e.estado + ' em 2025: ' + e.hoje.toFixed(2).replace('.', ',') + (e.divergente ? ' (V-Dem e Freedom House divergem)' : '')})); });
+    corpo.appendChild(dd);
+  }
 
   if (c.vitimas.length){
     corpo.appendChild(el('div', {class:'rotulo', text:'Estimativas'}));
@@ -466,6 +518,135 @@ function abrir(id){
   corpo.scrollTop = 0; dlg.scrollTop = 0;
 }
 
+
+// ---- Índice de Memória Aberta ----
+var IDX = null, IDXC = {}, PESOS = {revelacao:1, seguranca:1, reconhecimento:1, arquivos:1};
+var DIM_TXT = {revelacao:'Revelação interna', seguranca:'Segurança de quem revelou', reconhecimento:'Reconhecimento', arquivos:'Arquivos'};
+var DIMS = ['revelacao','seguranca','reconhecimento','arquivos'];
+function notaCaso(x){
+  var ok = DIMS.filter(function(d){ return x.dims[d] != null; });
+  if (ok.length < 3) return null;
+  var sp = 0, sv = 0;
+  ok.forEach(function(d){ sp += PESOS[d]; sv += PESOS[d] * x.dims[d]; });
+  return sp ? 100 * sv / sp : null;
+}
+function postos(v){
+  var o = v.map(function(x, i){ return [x, i]; }).sort(function(a, b){ return a[0] - b[0]; }), r = new Array(v.length), i = 0;
+  while (i < o.length){ var j = i; while (j + 1 < o.length && o[j+1][0] === o[i][0]) j++; for (var k = i; k <= j; k++) r[o[k][1]] = (i + j) / 2; i = j + 1; }
+  return r;
+}
+function spearman(a, b){
+  var ra = postos(a), rb = postos(b), n = a.length, ma = 0, mb = 0, num = 0, da = 0, db = 0;
+  ra.forEach(function(x){ ma += x / n; }); rb.forEach(function(x){ mb += x / n; });
+  for (var i = 0; i < n; i++){ num += (ra[i]-ma)*(rb[i]-mb); da += (ra[i]-ma)*(ra[i]-ma); db += (rb[i]-mb)*(rb[i]-mb); }
+  return num / Math.sqrt(da * db);
+}
+function mediana(v){ var s = v.slice().sort(function(a,b){ return a-b; }), n = s.length; return n ? (n % 2 ? s[(n-1)/2] : (s[n/2-1] + s[n/2]) / 2) : null; }
+function dica(e, txt){ var d = document.getElementById('dica'); if (!txt){ d.style.display = 'none'; return; } d.textContent = txt; d.style.display = 'block'; d.style.left = Math.min(e.clientX + 12, window.innerWidth - 270) + 'px'; d.style.top = (e.clientY + 12) + 'px'; }
+function ligaDica(node, txt, id){
+  node.setAttribute('tabindex', '0'); node.setAttribute('role', 'link'); node.setAttribute('aria-label', txt);
+  node.addEventListener('mousemove', function(e){ dica(e, txt); });
+  node.addEventListener('mouseleave', function(e){ dica(e, null); });
+  node.addEventListener('focus', function(){ var b = node.getBoundingClientRect(); dica({clientX:b.right, clientY:b.bottom}, txt); });
+  node.addEventListener('blur', function(e){ dica(e, null); });
+  function ir(){ dica(null, null); location.hash = 'caso-' + id; }
+  node.addEventListener('click', ir);
+  node.addEventListener('keydown', function(e){ if (e.key === 'Enter') ir(); });
+}
+function titulo(id){ var c = CASOS.find(function(x){ return x.id === id; }); return c ? c.titulo : id; }
+function faixa(){
+  var box = document.getElementById('g-faixa'); box.textContent = '';
+  var W = 340, L = 112, H = 36, T = 6, bw = W - L - 6;
+  var svg = svgEl('svg', {viewBox:'0 0 ' + W + ' ' + (T + ORDEM.length * H + 24), role:'img'});
+  [0, 50, 100].forEach(function(v){ var x = L + bw * v / 100; svg.appendChild(svgEl('line', {x1:x, x2:x, y1:T, y2:T + ORDEM.length * H, class:'grade'})); var t = svgEl('text', {x:x, y:T + ORDEM.length * H + 16, 'text-anchor':'middle', class:'rot'}); t.textContent = v; svg.appendChild(t); });
+  var desc = [];
+  ORDEM.forEach(function(amb, i){
+    var y = T + i * H + H / 2;
+    var tt = svgEl('text', {x:0, y:y + 4, class:'rot'}); tt.textContent = AMB[amb].nome; svg.appendChild(tt);
+    var vals = [];
+    IDX.casos.forEach(function(x, k){
+      var c = CASOS.find(function(z){ return z.id === x.id; }); if (!c || c.ambiente !== amb) return;
+      var n = notaCaso(x); if (n == null) return; vals.push(n);
+      var jit = ((k * 37) % 11 - 5) * 1.6;
+      var p = svgEl('circle', {cx:L + bw * n / 100, cy:y + jit, r:4, class:'ponto'});
+      ligaDica(p, c.titulo + ' · índice ' + Math.round(n), x.id); svg.appendChild(p);
+    });
+    var m = mediana(vals);
+    if (m != null){ var xm = L + bw * m / 100; svg.appendChild(svgEl('line', {x1:xm, x2:xm, y1:y - 13, y2:y + 13, class:'mediana'})); desc.push(AMB[amb].nome + ': mediana ' + Math.round(m) + ', ' + vals.length + ' casos'); }
+  });
+  svg.setAttribute('aria-label', 'Índice por ambiente. ' + desc.join('. '));
+  box.appendChild(svg);
+}
+function dispersao(){
+  var box = document.getElementById('g-disp'); box.textContent = '';
+  var W = 340, Hh = 230, L = 30, B = 26, T = 6, w = W - L - 6, h = Hh - B - T;
+  var svg = svgEl('svg', {viewBox:'0 0 ' + W + ' ' + Hh, role:'img'});
+  [0, 50, 100].forEach(function(v){ var y = T + h - h * v / 100; svg.appendChild(svgEl('line', {x1:L, x2:L + w, y1:y, y2:y, class:'grade'})); var t = svgEl('text', {x:L - 6, y:y + 4, 'text-anchor':'end', class:'rot'}); t.textContent = v; svg.appendChild(t); });
+  [0, 0.5, 1].forEach(function(v){ var t = svgEl('text', {x:L + w * v, y:Hh - 8, 'text-anchor':v === 0 ? 'start' : v === 1 ? 'end' : 'middle', class:'rot'}); t.textContent = v === 0 ? 'mais fechado' : v === 1 ? 'mais aberto' : '0,5'; svg.appendChild(t); });
+  var a = [], b = [];
+  IDX.casos.forEach(function(x){
+    var n = notaCaso(x); if (n == null) return;
+    x.estados.forEach(function(e){
+      if (e.hoje == null) return; a.push(n); b.push(e.hoje);
+      var p = svgEl('circle', {cx:L + w * e.hoje, cy:T + h - h * n / 100, r:4, class:'ponto'});
+      ligaDica(p, titulo(x.id) + ' · ' + e.estado + ' · índice ' + Math.round(n) + ' · regime ' + e.hoje.toFixed(2).replace('.', ',') + (e.divergente ? ' · fontes divergem' : ''), x.id);
+      svg.appendChild(p);
+    });
+  });
+  var r = a.length > 2 ? spearman(a, b) : null;
+  svg.setAttribute('aria-label', 'Dispersão do índice contra o regime de hoje, ' + a.length + ' pares, correlação ' + (r == null ? '' : r.toFixed(2)));
+  box.appendChild(svg);
+  document.getElementById('rho').textContent = r == null ? '' : 'Correlação de postos entre o índice e o regime de hoje: ' + r.toFixed(2).replace('.', ',') + ' (' + a.length + ' pares caso e Estado).';
+}
+function km(alvo, curvas){
+  var box = document.getElementById(alvo); box.textContent = '';
+  var W = 340, Hh = 220, L = 34, B = 26, T = 8, R = 104, w = W - L - R, h = Hh - B - T, TMAX = 60;
+  var svg = svgEl('svg', {viewBox:'0 0 ' + W + ' ' + Hh, role:'img'});
+  [0, 25, 50, 75, 100].forEach(function(v){ var y = T + h - h * v / 100; svg.appendChild(svgEl('line', {x1:L, x2:L + w, y1:y, y2:y, class:'grade'})); var t = svgEl('text', {x:L - 6, y:y + 4, 'text-anchor':'end', class:'rot'}); t.textContent = v + '%'; svg.appendChild(t); });
+  [0, 20, 40, 60].forEach(function(v){ var t = svgEl('text', {x:L + w * v / TMAX, y:Hh - 8, 'text-anchor':'middle', class:'rot'}); t.textContent = v + (v ? '' : ' anos'); svg.appendChild(t); });
+  var estilo = {democracia:{cor:'var(--verde-veneziana)', tr:'', nome:'Mais abertos'}, fechado:{cor:'var(--vermelho-naipe)', tr:'6 4', nome:'Mais fechados'}};
+  var desc = [], usados = [];
+  ['democracia', 'fechado'].forEach(function(g){
+    var c = curvas[g]; if (!c) return;
+    var d = '', py = null;
+    c.pontos.forEach(function(p, i){ var x = L + w * Math.min(p[0], TMAX) / TMAX, y = T + h - h * p[1]; d += (i ? ' H' + x + ' V' + y : 'M' + x + ' ' + y); py = y; });
+    svg.appendChild(svgEl('path', {d:d, fill:'none', stroke:estilo[g].cor, 'stroke-width':2, 'stroke-dasharray':estilo[g].tr}));
+    var fim = c.pontos[c.pontos.length - 1];
+    usados.forEach(function(u){ if (Math.abs(py - u) < 32) py = u + 32; }); usados.push(py);
+    var t = svgEl('text', {x:L + w + 6, y:py + 4}); t.textContent = estilo[g].nome + ' ' + Math.round(100 * fim[1]) + '%'; svg.appendChild(t);
+    var t2 = svgEl('text', {x:L + w + 6, y:py + 18, class:'rot'}); t2.textContent = c.n + ' casos'; svg.appendChild(t2);
+    desc.push(estilo[g].nome + ': ' + c.n + ' casos, ' + c.eventos + ' com reconhecimento pleno, ' + Math.round(100 * fim[1]) + '% ao fim');
+  });
+  // linha guia com valores ao passar o mouse
+  var guia = svgEl('line', {y1:T, y2:T + h, stroke:'var(--tinta-suave)', 'stroke-width':1, visibility:'hidden'});
+  svg.appendChild(guia);
+  var area = svgEl('rect', {x:L, y:T, width:w, height:h, fill:'transparent'});
+  area.addEventListener('mousemove', function(e){
+    var bb = svg.getBoundingClientRect(), x = (e.clientX - bb.left) * W / bb.width, ano = Math.max(0, Math.min(TMAX, Math.round((x - L) / w * TMAX)));
+    guia.setAttribute('x1', L + w * ano / TMAX); guia.setAttribute('x2', L + w * ano / TMAX); guia.setAttribute('visibility', 'visible');
+    var partes = ['democracia', 'fechado'].filter(function(g){ return curvas[g]; }).map(function(g){
+      var v = 0; curvas[g].pontos.forEach(function(p){ if (p[0] <= ano) v = p[1]; }); return estilo[g].nome + ': ' + Math.round(100 * v) + '%'; });
+    dica(e, ano + ' anos · ' + partes.join(' · '));
+  });
+  area.addEventListener('mouseleave', function(e){ guia.setAttribute('visibility', 'hidden'); dica(e, null); });
+  svg.appendChild(area);
+  svg.setAttribute('aria-label', desc.join('. '));
+  box.appendChild(svg);
+}
+function indiceSecao(){
+  IDX.casos.forEach(function(x){ IDXC[x.id] = x; });
+  var box = document.getElementById('pesos');
+  DIMS.forEach(function(d){
+    var inp = el('input', {type:'range', min:'0', max:'3', step:'1', value:'1', 'aria-label':'Peso de ' + DIM_TXT[d]});
+    var out = el('output', {text:'peso 1'});
+    inp.addEventListener('input', function(){ PESOS[d] = +inp.value; out.textContent = 'peso ' + inp.value; faixa(); dispersao(); });
+    box.appendChild(el('label', null, [DIM_TXT[d], inp, out]));
+  });
+  var kb = document.getElementById('kappa');
+  DIMS.forEach(function(d){ kb.appendChild(el('tr', null, [el('td', {text:DIM_TXT[d]}), el('td', {text:String(IDX.kappa[d]).replace('.', ',')})])); });
+  faixa(); dispersao(); km('g-km-crime', IDX.curvas.crime); km('g-km-hoje', IDX.curvas.hoje);
+}
+
 function rota(){
   var m = location.hash.match(/^#caso-([a-z0-9-]+)$/);
   if (m) abrir(m[1]);
@@ -479,7 +660,10 @@ window.addEventListener('hashchange', rota);
 
 fetch('data/casos.json').then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
   DADOS = d; CASOS = d.casos;
-  numeros(); ambientes(); graficos(); filtros(); render(); rota();
+  numeros(); ambientes(); graficos(); filtros(); render();
+  return fetch('data/indice.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(ix){
+    if (ix){ IDX = ix; indiceSecao(); } else document.getElementById('indice').hidden = true;
+  }).catch(function(){ document.getElementById('indice').hidden = true; }).then(rota);
 }).catch(function(){
   document.getElementById('lista').appendChild(el('div', {class:'vazio', text:'Não foi possível carregar os dados.'}));
 });

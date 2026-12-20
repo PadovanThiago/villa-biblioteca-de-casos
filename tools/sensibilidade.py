@@ -37,11 +37,12 @@ def rho(rs, pesos, fora=None):
     return spearman(*zip(*p)), len(p)
 
 
-rs = list(csv.DictReader(open(sys.argv[1])))
-random.seed(2026)
-iguais = {d: 1 for d in DIMS}
-print("pesos iguais", rho(rs, iguais))
-vals = sorted(rho(rs, {d: random.random() for d in DIMS})[0] for _ in range(1000))
-print("1000 pesos sorteados: p5 %.2f mediana %.2f p95 %.2f" % (vals[50], vals[500], vals[950]))
-for d in DIMS:
-    print("sem", d, rho(rs, iguais, d))
+if __name__ == "__main__":
+    rs = list(csv.DictReader(open(sys.argv[1])))
+    random.seed(2026)
+    iguais = {d: 1 for d in DIMS}
+    print("pesos iguais", rho(rs, iguais))
+    vals = sorted(rho(rs, {d: random.random() for d in DIMS})[0] for _ in range(1000))
+    print("1000 pesos sorteados: p5 %.2f mediana %.2f p95 %.2f" % (vals[50], vals[500], vals[950]))
+    for d in DIMS:
+        print("sem", d, rho(rs, iguais, d))
