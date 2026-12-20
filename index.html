@@ -64,6 +64,16 @@ section{padding:var(--espaco-8) 0}
 .pt.semnota{background:transparent;box-shadow:inset 0 0 0 1px var(--tinta-suave)}
 .pt.moveu{outline:2px solid var(--tinta);outline-offset:2px}
 .pt.apagado{opacity:.18}
+.pt.proc::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px dashed var(--violeta-carimbo);animation:pulsa 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes pulsa{50%{transform:scale(1.18);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.pt.proc::after{animation:none}}
+.legenda .leg-proc{transition:opacity .5s}
+.tag-proc{display:inline-block;margin-left:6px;padding:0 6px;border:1px dashed var(--violeta-carimbo);border-radius:9px;color:var(--violeta-carimbo);font:600 11px/17px var(--font-sans);letter-spacing:.02em;vertical-align:1px}
+.aberto-box{margin:var(--espaco-4) 0;padding:var(--espaco-3) var(--espaco-4);border:1px dashed var(--violeta-carimbo);border-radius:6px}
+.aberto-box h3{margin:0 0 var(--espaco-2);font:600 15px/20px var(--font-sans);color:var(--violeta-carimbo)}
+.aberto-box .proc-it{margin:0 0 var(--espaco-3)}
+.aberto-box .proc-it:last-child{margin:0}
+.aberto-box p{margin:0 0 4px}
 .pt.fora{opacity:0;pointer-events:none}
 .pt:hover,.pt:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;z-index:2}
 .grupo-rot{position:absolute;left:0;top:0;font:600 14px/18px var(--font-sans);color:var(--tinta);transition:opacity .5s,transform .9s cubic-bezier(.6,.05,.3,1);pointer-events:none}
@@ -183,6 +193,7 @@ footer img{height:16px;opacity:.85}
         <span><i style="background:var(--aberta)"></i>A verdade veio à tona</span>
         <span><i style="background:var(--parte)"></i>Em parte</span>
         <span><i style="box-shadow:inset 0 0 0 2px var(--escondida)"></i>Segue escondida</span>
+        <span class="leg-proc" id="leg-proc" style="opacity:0"><i style="border:1.5px dashed var(--violeta-carimbo)"></i>Processo em andamento</span>
       </div>
     </div>
     <div class="passos" id="passos"></div>
@@ -223,6 +234,10 @@ footer img{height:16px;opacity:.85}
   </details>
   <details><summary>Como cada afirmação foi verificada</summary>
     <p>Cada frase do mapa original virou afirmações separadas, conferidas uma a uma na fonte, com o trecho literal no idioma original e o link. Documentos oficiais, sentenças e comissões da verdade vêm antes de trabalhos acadêmicos, que vêm antes da imprensa. Enciclopédias não contam como confirmação. Na ficha de cada caso, a parte "Fontes e verificação" mostra tudo isso.</p>
+  </details>
+  <details><summary>Casos em andamento</summary>
+    <p>Em dezembro de 2026 conferimos, caso a caso, se havia algum processo formal ainda sem desfecho e com movimento desde 2024. Contam julgamentos, ações de indenização, programas de reparação em pagamento, tratados não ratificados, leis em tramitação, comissões abertas e buscas oficiais de restos mortais. Debates públicos e pedidos sem resposta formal não contam. Cada processo tem fonte e trecho copiado da página.</p>
+    <p>A nota desses casos vale até hoje e pode mudar. Na conta de quanto tempo a verdade leva para vir à tona, um caso em aberto entra como quem ainda espera, sem ser contado como resolvido nem como perdido. Os casos em que o sinal era fraco ficaram de fora da marca e seguem em observação nos dados.</p>
   </details>
   <details><summary>Limites e concordância entre codificadores</summary>
     <p>Um segundo codificador independente refez 40 casos sorteados. A concordância, medida pelo kappa de Cohen, ficou assim. A segurança de quem contou é a resposta mais frágil, e convém lê-la com cautela.</p>
@@ -277,6 +292,7 @@ function norm(s){ return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'
 function virg(x){ return String(x).replace('.', ','); }
 
 function destinoDe(c){ var i = IDXC[c.id]; var n = i && i.indice; return n == null ? 'semnota' : n >= 67 ? 'aberta' : n >= 34 ? 'parte' : 'escondida'; }
+var TIPO_PROC = {julgamento:'Julgamento', acao_civil:'Ação de indenização', comissao:'Comissão ou inquérito', reparacao:'Reparação', tratado:'Tratado', arquivos:'Abertura de arquivos', legislacao:'Lei em tramitação', exumacao:'Busca e identificação de vítimas', outro:'Processo'};
 function regimeDe(c, m){ var i = IDXC[c.id]; if (!i || !i.estados.length) return null; var v = i.estados[0][m]; return v == null ? null : v; }
 
 function respostas(c){
@@ -290,7 +306,7 @@ function respostas(c){
 }
 function seloDestino(c){ var d = destinoDe(c); return el('span', {class:'destino ' + d}, [el('i'), DESTINO[d]]); }
 function cartao(c){
-  var b = el('button', {class:'cartao', type:'button'}, [seloDestino(c), el('h3', {text:c.titulo}), el('div', {class:'meta', text:c.pais_periodo + (c.marca ? ' · ' + c.marca : '')}), respostas(c)]);
+  var b = el('button', {class:'cartao', type:'button'}, [seloDestino(c), el('h3', {text:c.titulo}), el('div', {class:'meta'}, [c.pais_periodo + (c.marca ? ' · ' + c.marca : ''), c.em_andamento ? el('span', {class:'tag-proc', text:'Em andamento'}) : null]), respostas(c)]);
   b.addEventListener('click', function(){ location.hash = 'caso-' + c.id; });
   return b;
 }
@@ -310,6 +326,12 @@ function montarPassos(){
   var movers = CASOS.filter(function(c){ var a = regimeDe(c, 'crime'), b = regimeDe(c, 'hoje'); return a != null && b != null && a < 0.5 && b >= 0.5; }).length;
   var MAR = ['congo-de-leopoldo-ii','revolta-mau-mau','guerra-da-argelia','guerra-de-independencia-da-indonesia','coreia-sob-o-japao','herero-e-nama','fome-de-bengala','ilhas-chagos'];
   var TERRA = ['tibete','chechenia','tartaros-da-crimeia','chechenos-e-inguches','circassianos','deportacoes-dos-paises-balticos','pacto-molotov-ribbentrop-e-os-paises-balticos','holodomor','asharshylyk','trabalho-forcado-em-xinjiang','controle-de-natalidade-em-xinjiang','internatos-tibetanos','arquivos-da-policia-de-xinjiang','genocidio-armenio','coreanos-sovieticos','crimeia-e-donbas'];
+  var emAnd = function(c){ return !!c.em_andamento; };
+  var nAnd = CASOS.filter(emAnd).length;
+  var FORA = ['bucha','rohingya','genocidio-dos-tutsis','trabalho-forcado-em-xinjiang','controle-de-natalidade-em-xinjiang','arquivos-da-policia-de-xinjiang','crimeia-e-donbas','punggye-ri','ghouta','criancas-ucranianas-levadas-para-a-russia','jamal-khashoggi'];
+  var andF = CASOS.filter(function(c){ var r = regimeDe(c, 'hoje'); return emAnd(c) && r != null && r < 0.5; });
+  var andA = CASOS.filter(function(c){ var r = regimeDe(c, 'hoje'); return emAnd(c) && r != null && r >= 0.5; }).length;
+  var andFora = andF.filter(function(c){ return FORA.indexOf(c.id) >= 0; }).length;
   var NUC = ['testes-no-saara-e-na-polinesia','semipalatinsk','lop-nur','punggye-ri','ilhas-marshall','maralinga'];
   var deDentro = function(c){ var i = IDXC[c.id]; return i && i.dims.revelacao === 1; };
   var nDentro = CASOS.filter(deDentro).length;
@@ -324,6 +346,7 @@ function montarPassos(){
     {layout:'crime', cor:true, txt:['Agora separamos os casos pelo regime do país na época do crime, medido por índices internacionais de democracia.', 'Onde havia democracia, a verdade veio à tona em <b>' + epA.a + ' de ' + epA.n + '</b> casos. Onde não havia, em <b>' + epF.a + ' de ' + epF.n + '</b>.']},
     {layout:'hoje', cor:true, mover:true, txt:['Alguns desses países se abriram depois, como Alemanha, Argentina, Chile, Coreia do Sul e Taiwan.', 'Separando pelo regime de hoje, os <b>' + movers + '</b> casos marcados mudam de lado e levam a verdade junto. A abertura chegou antes da verdade.']},
     {layout:'hoje', cor:true, foco:'fechado', txt:['Onde o regime segue fechado, a verdade veio à tona em só <b>' + hjF.a + ' de ' + hjF.n + '</b> casos, a maioria revelada na breve abertura soviética do fim dos anos 1980.', 'O resto se sabe por fora, por vazamentos, satélites ou quem fugiu. Onde o país é aberto hoje, são <b>' + hjA.a + ' de ' + hjA.n + '</b>.']},
+    {layout:'hoje', cor:true, proc:true, destaque:emAnd, txt:['Essa história ainda não acabou. Em <b>' + nAnd + '</b> casos há algo em curso agora, como um julgamento, uma indenização sendo paga, covas sendo abertas ou uma lei em votação. O desfecho ainda pode mudar a cor desses pontos.', 'Onde o país é aberto hoje, os processos correm em casa, em <b>' + andA + '</b> casos. Onde segue fechado, são <b>' + andF.length + '</b>, e em ' + andFora + ' deles quem investiga é um tribunal de fora, na Argentina, na França, em Haia ou na Ucrânia.']},
     {layout:'hoje', cor:true, txt:['Diante disso, há dois erros comuns. Um usa as provas que as democracias abriram para tratar o Ocidente como único culpado e poupa quem proíbe qualquer investigação. O outro imita os autocratas e quer calar a pesquisa incômoda em casa.', 'A saída é se indignar com o crime e proteger quem investiga, em qualquer regime.']},
     {layout:'hoje', cor:true, txt:['Toque em qualquer ponto para abrir o caso, com as respostas e as fontes de cada afirmação.', 'Ou compare casos parecidos logo abaixo.']}
   ];
@@ -380,7 +403,7 @@ function layout(i){
       b.style.transform = 'translate(' + (x0 + col * pitch) + 'px,' + (topoRot + row * pitch) + 'px)';
       maxH = Math.max(maxH, topoRot + row * pitch + d);
       var dest = destinoDe(c);
-      b.className = 'pt' + (p.cor ? ' ' + dest : '') + (p.mover && regimeDe(c, 'crime') != null && regimeDe(c, 'crime') < 0.5 && regimeDe(c, 'hoje') >= 0.5 ? ' moveu' : '') + ((p.foco && p.foco !== g.id) || (p.destaque && !p.destaque(c)) ? ' apagado' : '');
+      b.className = 'pt' + (p.cor ? ' ' + dest : '') + (p.proc && c.em_andamento ? ' proc' : '') + (p.mover && regimeDe(c, 'crime') != null && regimeDe(c, 'crime') < 0.5 && regimeDe(c, 'hoje') >= 0.5 ? ' moveu' : '') + ((p.foco && p.foco !== g.id) || (p.destaque && !p.destaque(c)) ? ' apagado' : '');
     });
     if (g.nome){
       var com = g.casos.filter(function(c){ return destinoDe(c) !== 'semnota'; });
@@ -392,6 +415,7 @@ function layout(i){
   (grupos.fora || []).forEach(function(c){ var b = PT[c.id]; b.className = 'pt fora'; b.style.transform = 'translate(' + (W / 2) + 'px,' + maxH + 'px)'; });
   box.style.height = maxH + 'px';
   document.getElementById('legenda').style.opacity = p.cor ? 1 : 0;
+  document.getElementById('leg-proc').style.opacity = p.proc ? 1 : 0;
 }
 function ativar(i){
   if (i === passoAtual) return; passoAtual = i;
@@ -429,7 +453,7 @@ function comparar(){
 var filtro = {busca:'', destino:''}, limite = 12;
 function lista(){
   var f = document.getElementById('f-destino');
-  [['', 'Todos'], ['aberta', DESTINO.aberta], ['parte', DESTINO.parte], ['escondida', DESTINO.escondida]].forEach(function(o){
+  [['', 'Todos'], ['aberta', DESTINO.aberta], ['parte', DESTINO.parte], ['escondida', DESTINO.escondida], ['andamento', 'Em andamento']].forEach(function(o){
     var b = el('button', {class:'chip', type:'button', 'aria-pressed':o[0] === '' ? 'true' : 'false', text:o[1]});
     b.addEventListener('click', function(){ filtro.destino = o[0]; limite = 12; f.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); render(); });
     f.appendChild(b);
@@ -440,7 +464,8 @@ function lista(){
 }
 function render(){
   var vis = CASOS.filter(function(c){
-    if (filtro.destino && destinoDe(c) !== filtro.destino) return false;
+    if (filtro.destino === 'andamento'){ if (!c.em_andamento) return false; }
+    else if (filtro.destino && destinoDe(c) !== filtro.destino) return false;
     if (filtro.busca && norm(c.titulo + ' ' + c.pais_periodo + ' ' + c.categoria + ' ' + (c.resumo || '')).indexOf(filtro.busca) < 0) return false;
     return true;
   });
@@ -481,11 +506,26 @@ function abrir(id){
   corpo.appendChild(el('p', {class:'resumo', text:c.resumo || 'Ainda sem resumo verificado. As afirmações conferidas estão em "Fontes e verificação".'}));
   if (c.nota_enquadramento) corpo.appendChild(el('p', {class:'nota-ed'}, [el('b', {text:'Nota editorial. '}), c.nota_enquadramento]));
   corpo.appendChild(respostas(c));
+  if (c.em_andamento){
+    var ab = el('div', {class:'aberto-box'}, [el('h3', {text:'O que ainda está em aberto'})]);
+    c.em_andamento.forEach(function(pr){
+      var it = el('div', {class:'proc-it'}, [el('p', null, [el('b', {text:(TIPO_PROC[pr.tipo] || 'Processo') + '. '}), pr.descricao || ''])]);
+      var meta = [pr.onde, pr.desde ? 'desde ' + pr.desde : null].filter(Boolean).join(', ');
+      if (meta) it.appendChild(el('p', {class:'obs', text:meta.charAt(0).toUpperCase() + meta.slice(1) + '.'}));
+      if (pr.proximo_marco) it.appendChild(el('p', {class:'obs', text:'Próximo passo. ' + pr.proximo_marco}));
+      if (pr.fonte && pr.fonte.url){
+        if (pr.fonte.trecho) it.appendChild(el('blockquote', {text:'“' + pr.fonte.trecho + '”'}));
+        it.appendChild(el('p', {class:'obs'}, [linkSeguro(pr.fonte.url, 'fonte'), pr.fonte.acesso ? ' (acesso em ' + pr.fonte.acesso + ')' : '']));
+      }
+      ab.appendChild(it);
+    });
+    corpo.appendChild(ab);
+  }
   var i = IDXC[c.id];
   if (i){
     var notas = [];
     i.estados.forEach(function(e){ if (e.hoje != null) notas.push('Regime de ' + e.estado + ' hoje: ' + virg(e.hoje.toFixed(2)) + ' numa escala de 0 (mais fechado) a 1 (mais aberto)' + (e.divergente ? ', com divergência entre as fontes' : '') + '.'); });
-    if (i.indice != null) notas.unshift('Índice de Memória Aberta: ' + Math.round(i.indice) + ' de 100.');
+    if (i.indice != null) notas.unshift('Índice de Memória Aberta: ' + Math.round(i.indice) + ' de 100' + (c.em_andamento ? ', provisório enquanto o processo acima não termina.' : '.'));
     corpo.appendChild(el('p', {class:'obs', style:'margin-top:var(--espaco-3)', text:notas.join(' ')}));
   }
   var lt = linhaTempo(c); if (lt) corpo.appendChild(lt);
