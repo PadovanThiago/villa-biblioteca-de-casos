@@ -172,8 +172,8 @@ footer img{height:16px;opacity:.85}
 </head>
 <body>
 <header class="topo"><div class="wrap">
-  <a href="#" aria-label="Início"><img src="assets/villa-wordmark.svg" alt="VILLA"></a>
-  <nav aria-label="Seções"><a href="#historia">História</a><a href="#comparar">Comparar</a><a href="#casos">Casos</a><a href="#metodo" class="opc">Método</a></nav>
+  <a href="#inicio" id="logo-inicio" aria-label="Voltar ao início"><img src="assets/villa-wordmark.svg" alt="VILLA"></a>
+  <nav aria-label="Seções"><a href="#inicio" id="nav-inicio">Início</a><a href="#historia">História</a><a href="#comparar">Comparar</a><a href="#casos">Casos</a><a href="#metodo" class="opc">Método</a></nav>
 </div></header>
 
 <main>
@@ -253,6 +253,7 @@ footer img{height:16px;opacity:.85}
 <footer><div class="wrap">
   <img src="assets/villa-wordmark.svg" alt="VILLA">
   <p>Projeto Villa · Série Árvores · Conhecimento. Versão de teste. Correções e fontes melhores são bem-vindas.</p>
+  <p><a href="#inicio" id="rodape-inicio">Voltar ao início ↑</a></p>
 </div></footer>
 
 <div class="dica" id="dica" role="tooltip"></div>
@@ -559,8 +560,18 @@ function rota(){
   else { var d = document.getElementById('ficha'); if (d.open) d.close(); }
 }
 document.getElementById('ficha').addEventListener('close', function(){
-  if (/^#caso-/.test(location.hash)){ var y = window.scrollY; history.pushState('', document.title, location.pathname + location.search); window.scrollTo(0, y); }
+  if (/^#caso-/.test(location.hash)){
+    var y = window.scrollY;
+    try { history.pushState('', document.title, location.pathname + location.search); } catch (e) { try { location.hash = ''; } catch (e2) {} }
+    window.scrollTo(0, y);
+  }
 });
+function aoInicio(e){
+  if (e) e.preventDefault();
+  var d = document.getElementById('ficha'); if (d.open) d.close();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+['logo-inicio', 'nav-inicio', 'rodape-inicio'].forEach(function(id){ document.getElementById(id).addEventListener('click', aoInicio); });
 window.addEventListener('hashchange', rota);
 
 function metodo(){
