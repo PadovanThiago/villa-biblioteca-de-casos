@@ -1,6 +1,6 @@
 # Livro de códigos do Índice de Memória Aberta
 
-Versão 0.1, 20/12/2026. Rascunho para revisão de Thiago.
+Versão 0.2, 20/12/2026. Rascunho para revisão de Thiago.
 
 Este documento diz como cada caso da biblioteca recebe a sua nota e como o regime político de cada país é medido. Quem tiver este texto e os dados deve chegar aos mesmos números sem precisar perguntar nada a quem os calculou. Quando uma regra mudar, a versão sobe e a mudança fica registrada no fim.
 
@@ -82,8 +82,8 @@ O índice de memória não pode ser explicado pelos quatro ambientes da bibliote
 | Fonte | Variável | Cobertura | Situação |
 |---|---|---|---|
 | V-Dem, versão 16 | `v2x_libdem` (democracia liberal) | 1789 a 2025 | obtida pelo pacote oficial `vdemdata` |
-| Freedom House, Freedom in the World | pontuação total de 0 a 100 (antes de 2003, média invertida das notas de direitos políticos e liberdades civis) | 1972 a 2025 | aguardando liberação do acesso |
-| EIU Democracy Index | pontuação geral de 0 a 10 | 2006 a 2025 | aguardando liberação do acesso |
+| Freedom House, Freedom in the World | 14 menos a soma das notas de direitos políticos e liberdades civis (1972 a 2024, planilha oficial); em 2025, a pontuação agregada publicada pela Our World in Data | 1972 a 2025 | obtida |
+| EIU Democracy Index | pontuação geral de 0 a 10 | 2006 a 2025 | pendente: a Our World in Data não redistribui (licença da EIU); depende do relatório da EIU |
 
 ### 5.2 Composição
 
@@ -104,7 +104,7 @@ Thiago considera que o V-Dem tem chegado a conclusões equivocadas sobre Brasil 
 2. A divergência entre fontes é mostrada sempre, mesmo abaixo do limite de 0,20.
 3. Toda análise é rodada também sem esses dois países, e o relatório diz se o resultado muda.
 
-Um exemplo do problema já aparece nos dados. No V-Dem 16, o índice de democracia liberal do Brasil sobe de 0,54 em 2022 para 0,70 em 2025, um salto que precisa ser confrontado com Freedom House e EIU antes de qualquer uso.
+Um exemplo do problema já aparece nos dados. No V-Dem 16, o índice de democracia liberal do Brasil sobe de 0,54 em 2022 para 0,70 em 2025. Em posição relativa, o V-Dem põe o Brasil de 2025 acima de 85% dos países, e o Freedom House acima de 60%. A diferença de 0,25 passa do limite de divergência.
 
 ## 6. Validação prevista
 
@@ -116,3 +116,4 @@ Um exemplo do problema já aparece nos dados. No V-Dem 16, o índice de democrac
 ## 7. Registro de mudanças
 
 - 0.1 (20/12/2026). Primeira versão.
+- 0.2 (20/12/2026). Fontes do Freedom House definidas; script `tools/regime.py` gera `dados-regime/regime.csv`.
