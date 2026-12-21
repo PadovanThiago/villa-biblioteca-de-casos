@@ -13,6 +13,7 @@ f = lambda v: None if v == "" else float(v)
 por_caso = {}
 for r in linhas:
     x = por_caso.setdefault(r["id"], {"id": r["id"], "dims": {k: f(r[k]) for k in ("revelacao", "seguranca", "reconhecimento", "arquivos")},
+                                       "degraus": {k: f(r[k]) for k in ("saber", "julgar", "reparar", "lembrar")},
                                        "indice": f(r["indice"]), "estados": []})
     x["estados"].append({"estado": r["estado"], "crime": f(r["regime_crime"]), "revelacao": f(r["regime_revelacao"]),
                          "hoje": f(r["regime_hoje"]), "divergente": r["divergente_hoje"] == "1"})
@@ -49,6 +50,7 @@ par = [(float(r["indice"]), float(r["regime_hoje"])) for r in linhas if r["indic
 json.dump({"casos": list(por_caso.values()),
            "curvas": {"crime": curva("regime_crime"), "hoje": curva("regime_hoje")},
            "rho_hoje": round(spearman(*zip(*par)), 2), "n_rho": len(par),
-           "kappa": {"revelacao": 0.77, "seguranca": 0.47, "reconhecimento": 0.65, "arquivos": 0.82}},
+           "regua": "instituicoes",
+           "kappa": {"revelacao": 0.77, "seguranca": 0.47, "reconhecimento": 0.65, "arquivos": 0.82, "julgar": None, "lembrar": None}},
           open(sys.argv[3], "w"), ensure_ascii=False)
 print("ok", len(por_caso))

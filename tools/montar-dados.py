@@ -20,6 +20,12 @@ for f in sorted(glob.glob(os.path.join(pdir, 'saida-grupo*.jsonl'))) + [os.path.
         for l in open(f):
             if l.strip():
                 r = json.loads(l); proc[r['id']] = r
+deg = {}
+dp = os.path.join(src, 'degraus', 'consolidado.jsonl')
+if os.path.exists(dp):
+    for l in open(dp):
+        if l.strip():
+            r = json.loads(l); deg[r['id']] = r
 RUIM = re.compile(r'google\.[a-z.]+/(url|search)|bing\.com/(ck|search)|duckduckgo|/search\?|\.\.\.|…|t\.co/|bit\.ly')
 def url_ok(u):
     return isinstance(u, str) and u.startswith('http') and not RUIM.search(u)
@@ -57,10 +63,11 @@ for c in base['casos']:
         'vitimas': vit, 'fontes_primarias': prim, 'imagem_commons': fi.get('imagem_commons') if url_ok(fi.get('imagem_commons')) else None,
         'afirmacoes': [{k: a.get(k) for k in ('n','tipo','afirmacao','classificacao','o_que_dizem','trecho','fontes','ajuste','pendente','conferencia')} for a in afs],
         'em_andamento': abertos or None,
+        'degraus': {k: (lambda dd: {'valor': dd.get(k), 'nota': dd.get(k + '_nota'), 'fonte': dd.get(k + '_fonte') if url_ok((dd.get(k + '_fonte') or {}).get('url')) else None, **({'onde': dd.get('julgar_onde')} if k == 'julgar' else {'falar_sem_medo': dd.get('falar_sem_medo')})})(deg.get(c['id'], {})) for k in ('julgar', 'lembrar')} if c['id'] in deg else None,
         'auditoria': dict(cls), 'verificabilidade': round(cls.get('SUPORTADO', 0) / tot, 3) if tot else None,
     })
 conj = base['conjuntos']
-json.dump({'gerado_em': '2026-12-20', 'casos': casos, 'conjuntos': conj}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'gerado_em': '2026-12-21', 'casos': casos, 'conjuntos': conj}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(casos), 'casos;', sum(len(c['afirmacoes']) for c in casos), 'afirmações;', dict(problemas))
 print('em andamento:', sum(bool(c['em_andamento']) for c in casos))
 print('sem ficha:', [c['id'] for c in casos if not c['resumo']])

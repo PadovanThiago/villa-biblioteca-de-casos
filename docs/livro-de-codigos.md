@@ -119,3 +119,20 @@ Um exemplo do problema já aparece nos dados. No V-Dem 16, o índice de democrac
 - 0.4 (20/12/2026). A dupla codificação de 40 casos deu kappa 0,77 em revelação, 0,65 em reconhecimento, 0,82 em arquivos e 0,40 em segurança. A regra de segurança foi reescrita (quem revelou é quem tornou público; trajetória com represália vale 0,5) e a de reconhecimento ganhou dois casos de fronteira.
 - 0.3 (20/12/2026). Regra para casos sem denunciante individual; primeira codificação de `origem_revelacao` em `codificacao/origem-revelacao-v1.csv`.
 - 0.2 (20/12/2026). Fontes do Freedom House definidas; script `tools/regime.py` gera `dados-regime/regime.csv`.
+
+## 8. Versão 2 · quatro degraus (21/12/2026)
+
+A pedido de Thiago, o índice passou a usar quatro degraus inspirados nos Princípios da ONU contra a impunidade (E/CN.4/2005/102/Add.1) e no relatório A/HRC/45/45, que trata a memória como quinto pilar.
+
+- **Saber**: média de revelação interna e arquivos (versão 1).
+- **Julgar**: 1 se algum agente do Estado responsável foi condenado por tribunal do próprio Estado ou sucessor (híbridos nacionais contam); 0,5 se houve processo sem condenação, condenações só de escalão baixo com mandantes protegidos, ou condenação só no exterior; 0 se nada. Processo no exterior sem condenação vale 0 (regra estrita).
+- **Reparar**: o reconhecimento da versão 1.
+- **Lembrar**: 1 se há memorial, data, museu ou ensino oficial e falar do caso é seguro; 0,5 se só uma das duas coisas ou memória oficial distorcida; 0 se o tema é censurado ou quem lembra é perseguido.
+
+O índice é a média dos degraus com dado, exigindo três. A segurança de quem revelou sai do índice e fica nos dados. A cor dos pontos no site passa a mostrar só Saber (verde a partir de 0,75, anel vermelho abaixo de 0,25).
+
+Régua de instituições independentes (tools/regime.py com o argumento instituicoes): no V-Dem, média de v2x_rule e v2x_freexp_altinf; no Freedom House, só liberdades civis. A diferença média para a régua de democracia é de 0,03 no regime de hoje.
+
+Codificação de Julgar e Lembrar em codificacao/degraus-v1.jsonl (roteiro em codificacao/degraus-roteiro.md), feita por agentes em quatro rodadas com fonte e trecho literal. Julgar tem dado em 120 casos e Lembrar em 129. Ainda sem dupla codificação.
+
+Achado principal: Julgar não sobe com a independência das instituições. A média é 57 nos países que se abriram, 20 nas democracias antigas e 21 nos regimes fechados, o que bate com a "cascata da justiça" de Sikkink.

@@ -3,16 +3,16 @@
 Convenções de país (seguem o V-Dem): União Soviética e Império Russo = RUS,
 Império Otomano = TUR, Pacto de Varsóvia em 1968 = RUS, Alemanha Oriental = DDR.
 Caso com vários Estados gera uma linha por Estado. Pegasus fica de fora.
-Uso: python3 -I tools/regime-por-caso.py data/casos.json dados-regime saída.csv
+Uso: python3 -I tools/regime-por-caso.py data/casos.json dados-regime saída.csv [regime-instituicoes.csv]
 """
 import csv, json, sys, os
 
 
-def main(casos_json, pasta, saida):
+def main(casos_json, pasta, saida, arquivo="regime.csv"):
     d = json.load(open(casos_json))
     casos = d["casos"] if isinstance(d, dict) else d
     reg = {}
-    for r in csv.DictReader(open(os.path.join(pasta, "regime.csv"))):
+    for r in csv.DictReader(open(os.path.join(pasta, arquivo))):
         reg[(r["pais"], int(r["ano"]))] = r
     est = {r["id"]: r["estados"] for r in csv.DictReader(open(os.path.join(pasta, "estado-responsavel.csv")))}
     campos = ["id", "estado", "ambiente", "momento", "ano", "composto", "n_fontes", "divergente", "so_vdem"]
@@ -30,4 +30,4 @@ def main(casos_json, pasta, saida):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

@@ -1,6 +1,11 @@
 """Calcula o Índice de Memória Aberta por caso (regras em docs/livro-de-codigos.md).
 
-Uso: python3 -I tools/indice.py data/casos.json codificacao dados-regime saida.csv
+Versão 2 (21/12/2026): quatro degraus inspirados nos pilares da ONU contra a
+impunidade. Saber (média de revelação interna e arquivos), Julgar, Reparar
+(reconhecimento) e Lembrar. O índice é a média dos degraus com dado, com
+pelo menos três. As quatro dimensões da versão 1 seguem no arquivo de saída.
+
+Uso: python3 -I tools/indice.py data/casos.json codificacao dados-regime saida.csv [regime-por-caso.csv]
 """
 import csv, json, sys, os
 
@@ -11,6 +16,18 @@ RECON = {"desculpas": 1, "lei": 1, "indenizacao": 1, "sentenca": 1,
          "comissao": 0.5, "memorial": 0.5, "parcial": 0.5, "nenhum": 0, "negacao": 0}
 ARQ = {"abertos": 1, "parciais": 0.5, "lacrados": 0, "destruidos": 0}
 DIMS = ("revelacao", "seguranca", "reconhecimento", "arquivos")
+DEGRAUS = ("saber", "julgar", "reparar", "lembrar")
+
+
+def degraus(n, deg):
+    saber = [n[d] for d in ("revelacao", "arquivos") if n[d] is not None]
+    return {"saber": sum(saber) / len(saber) if saber else None,
+            "julgar": deg.get("julgar"), "reparar": n["reconhecimento"], "lembrar": deg.get("lembrar")}
+
+
+def indice2(g):
+    ok = [g[d] for d in DEGRAUS if g[d] is not None]
+    return 100 * sum(ok) / len(ok) if len(ok) >= 3 else None
 
 
 def notas(caso, origem, extra):
@@ -42,21 +59,29 @@ def carregar(casos_json, pasta_cod):
     for l in open(os.path.join(pasta_cod, "preenchimento-v1.jsonl")):
         if l.strip():
             x = json.loads(l); extra.setdefault(x["id"], {}).update(x)
-    return casos, origem, extra
+    deg = {}
+    caminho = os.path.join(pasta_cod, "degraus-v1.jsonl")
+    if os.path.exists(caminho):
+        for l in open(caminho):
+            if l.strip():
+                x = json.loads(l); deg[x["id"]] = x
+    return casos, origem, extra, deg
 
 
-def main(casos_json, pasta_cod, pasta_reg, saida):
-    casos, origem, extra = carregar(casos_json, pasta_cod)
+def main(casos_json, pasta_cod, pasta_reg, saida, arquivo_reg="regime-por-caso.csv"):
+    casos, origem, extra, deg = carregar(casos_json, pasta_cod)
     reg = {}
-    for r in csv.DictReader(open(os.path.join(pasta_reg, "regime-por-caso.csv"))):
+    for r in csv.DictReader(open(os.path.join(pasta_reg, arquivo_reg))):
         reg.setdefault(r["id"], {})[(r["estado"], r["momento"])] = r
     with open(saida, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["id", "ambiente", "contraexemplo", *DIMS, "n_dims", "indice", "estado",
+        w.writerow(["id", "ambiente", "contraexemplo", *DIMS, "n_dims", "indice_v1", *DEGRAUS, "n_degraus", "indice", "estado",
                     "regime_crime", "regime_revelacao", "regime_hoje", "divergente_hoje"])
         for c in casos:
             n = notas(c, origem, extra.get(c["id"], {}))
             ind = indice(n)
+            dg = degraus(n, deg.get(c["id"], {}))
+            ind2 = indice2(dg)
             for (estado, momento), r in sorted(reg.get(c["id"], {}).items()):
                 if momento != "hoje":
                     continue
@@ -64,8 +89,10 @@ def main(casos_json, pasta_cod, pasta_reg, saida):
                 w.writerow([c["id"], c["ambiente"], int(bool(c.get("contraexemplo"))),
                             *["" if n[d] is None else n[d] for d in DIMS],
                             sum(n[d] is not None for d in DIMS), "" if ind is None else round(ind, 1),
+                            *["" if dg[d] is None else round(dg[d], 3) for d in DEGRAUS],
+                            sum(dg[d] is not None for d in DEGRAUS), "" if ind2 is None else round(ind2, 1),
                             estado, g("crime"), g("revelacao"), g("hoje"), r["divergente"]])
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])

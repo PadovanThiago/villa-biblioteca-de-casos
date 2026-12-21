@@ -81,6 +81,18 @@ section{padding:var(--espaco-8) 0}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:var(--espaco-4);font:500 13px/18px var(--font-sans);transition:opacity .5s}
 .legenda span{display:inline-flex;align-items:center;gap:6px}
 .legenda i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.escada{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--espaco-5);margin:var(--espaco-5) 0 var(--espaco-4)}
+.painel h3{margin:0;font:600 18px/22px var(--font-serif)}
+.painel .q{margin:2px 0 var(--espaco-3);font:500 13px/17px var(--font-sans);color:var(--tinta-suave);min-height:34px}
+.barras{display:flex;align-items:flex-end;gap:8px;height:190px;border-bottom:1px solid var(--tinta)}
+.barra{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;cursor:default}
+.barra b{display:block;text-align:center;font:600 15px/20px var(--font-sans);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.barra span{display:block;background:var(--aberta);border-radius:4px 4px 0 0;min-height:2px;transition:height .6s}
+.barra.pouco span{opacity:.55}
+.eixo{display:flex;gap:8px;margin-top:6px}
+.eixo div{flex:1;text-align:center;font:500 12px/15px var(--font-sans);color:var(--tinta-suave)}
+.eixo small{display:block;font-size:11px}
+.leitura{max-width:720px;font:var(--text-corpo)}
 .dica{position:fixed;pointer-events:none;background:var(--tinta);color:var(--papel);font:500 13px/18px var(--font-sans);padding:6px 9px;border-radius:4px;max-width:240px;z-index:40;display:none}
 
 /* Perguntas (usadas em cartões e ficha) */
@@ -158,6 +170,8 @@ footer img{height:16px;opacity:.85}
 .vazio{padding:var(--espaco-6);text-align:center;color:var(--tinta-suave);border:1px dashed var(--linha)}
 
 @media (max-width:860px){
+  .escada{grid-template-columns:1fr 1fr;gap:var(--espaco-5) var(--espaco-4)}
+  .barras{height:150px}
   header.topo nav{gap:var(--espaco-3);font-size:13px}
   .scrolly{display:block;padding:0 var(--espaco-4)}
   .palco{height:62svh;top:44px;padding:var(--espaco-3) 0 0;justify-content:flex-start;background:var(--papel);z-index:5}
@@ -173,7 +187,7 @@ footer img{height:16px;opacity:.85}
 <body>
 <header class="topo"><div class="wrap">
   <a href="#inicio" id="logo-inicio" aria-label="Voltar ao início"><img src="assets/villa-wordmark.svg" alt="VILLA"></a>
-  <nav aria-label="Seções"><a href="#inicio" id="nav-inicio">Início</a><a href="#historia">História</a><a href="#comparar">Comparar</a><a href="#casos">Casos</a><a href="#metodo" class="opc">Método</a></nav>
+  <nav aria-label="Seções"><a href="#inicio" id="nav-inicio">Início</a><a href="#historia">História</a><a href="#escada-sec" class="opc">Escada</a><a href="#comparar">Comparar</a><a href="#casos">Casos</a><a href="#metodo" class="opc">Método</a></nav>
 </div></header>
 
 <main>
@@ -200,6 +214,15 @@ footer img{height:16px;opacity:.85}
   </div>
 </section>
 
+<section id="escada-sec"><div class="wrap">
+  <div class="rotulo">A escada</div>
+  <h2>Quanto mais independentes as instituições, mais o crime pode ser conhecido, julgado, reparado e lembrado?</h2>
+  <p class="intro">Cada barra é a média dos casos em cada faixa de país, de 0 a 100. Os países estão separados pela independência de seus tribunais e de sua imprensa hoje.</p>
+  <div class="escada" id="escada" role="group" aria-label="Média de cada degrau por faixa de país"></div>
+  <p class="leitura" id="escada-leitura"></p>
+  <p class="obs" id="escada-nota"></p>
+</div></section>
+
 <section id="comparar"><div class="wrap">
   <div class="rotulo">Comparar</div>
   <h2>Mesmo crime, outro destino</h2>
@@ -225,11 +248,14 @@ footer img{height:16px;opacity:.85}
   <div class="rotulo">Método</div>
   <h2>Como chegamos aqui</h2>
   <p class="intro">Para quem quer conferir. Tudo o que está no site pode ser baixado e refeito.</p>
-  <details><summary>As quatro perguntas e os três destinos</summary>
-    <p>Cada caso responde a quatro perguntas. A verdade veio de dentro do país? Quem contou ficou seguro? O Estado admitiu o crime? Os arquivos estão abertos? Cada resposta vale 1 (sim), meio (em parte) ou 0 (não), e a média das respostas, de 0 a 100, é o Índice de Memória Aberta. A partir de 67 o caso aparece como "a verdade veio à tona", de 34 a 66 como "em parte" e abaixo de 34 como "segue escondida". Um caso precisa de pelo menos três respostas com fonte para receber nota.</p>
+  <details><summary>Os quatro degraus e os três destinos</summary>
+    <p>Os degraus seguem os Princípios das Nações Unidas contra a impunidade, de 2005, que reconhecem às vítimas o direito de saber, o direito à justiça e o direito à reparação, e o relatório da ONU de 2020 que chamou a memória de quinto pilar da justiça de transição.</p>
+    <p><b>Saber</b> junta duas respostas, se a verdade veio de dentro do país e se os arquivos estão abertos. <b>Julgar</b> pergunta se algum agente do Estado foi condenado pelos tribunais do próprio país. Condenação só no exterior, ou só de escalão baixo com os mandantes protegidos, vale meio. <b>Reparar</b> pergunta se houve pedido de desculpas, lei, sentença ou indenização. <b>Lembrar</b> pergunta se há memorial ou ensino oficial e se falar do caso no país é seguro hoje.</p>
+    <p>Cada degrau vale 1 (sim), meio (em parte) ou 0 (não), e a média, de 0 a 100, é o Índice de Memória Aberta, que aparece na ficha de cada caso. Um caso precisa de pelo menos três degraus com fonte para receber nota. A cor dos pontos mostra só o primeiro degrau. O caso aparece como "a verdade veio à tona" quando a verdade veio de dentro e os arquivos estão ao menos em parte abertos, como "segue escondida" quando nenhuma das duas coisas aconteceu, e como "em parte" no meio.</p>
+    <p>Referências: <a href="https://digitallibrary.un.org/record/543366" rel="noopener" target="_blank">Princípios contra a impunidade (ONU, 2005)</a>, <a href="https://digitallibrary.un.org/record/3875086" rel="noopener" target="_blank">relatório A/HRC/45/45 sobre memória (ONU, 2020)</a>, <a href="https://www.hks.harvard.edu/publications/introducing-transitional-justice-evaluation-tools-tjet-database" rel="noopener" target="_blank">base TJET de Harvard</a> e <a href="https://www.hks.harvard.edu/publications/justice-cascade-origins-and-effectiveness-prosecutions-human-rights-violations" rel="noopener" target="_blank">a cascata da justiça, de Kathryn Sikkink</a>.</p>
   </details>
   <details><summary>Como medimos o regime de cada país</summary>
-    <p>O regime vem de fora da biblioteca, de dois índices internacionais de democracia, o V-Dem e o Freedom House. Cada país ganha uma posição de 0 (o mais fechado do mundo naquele ano) a 1 (o mais aberto), e usamos a média das duas fontes. Chamamos de "mais aberto" o país acima de 0,5. Quando as fontes discordam, a ficha avisa. O índice da Economist Intelligence Unit ainda não entrou.</p>
+    <p>A régua vem de fora da biblioteca e mede instituições independentes. Do V-Dem usamos o Estado de direito, que inclui tribunais imparciais, e a liberdade de expressão e de imprensa. Do Freedom House usamos as liberdades civis. Cada país ganha uma posição de 0 (o mais fechado do mundo naquele ano) a 1 (o mais aberto), e usamos a média das duas fontes. Chamamos de "mais aberto" o país acima de 0,5, e na escada separamos três faixas, abaixo de um terço, entre um e dois terços e acima de dois terços. Quando as fontes discordam, a ficha avisa. O índice da Economist Intelligence Unit ainda não entrou.</p>
     <p id="rho-txt"></p>
   </details>
   <details><summary>Como cada afirmação foi verificada</summary>
@@ -240,7 +266,7 @@ footer img{height:16px;opacity:.85}
     <p>A nota desses casos vale até hoje e pode mudar. Na conta de quanto tempo a verdade leva para vir à tona, um caso em aberto entra como quem ainda espera, sem ser contado como resolvido nem como perdido. Os casos em que o sinal era fraco ficaram de fora da marca e seguem em observação nos dados.</p>
   </details>
   <details><summary>Limites e concordância entre codificadores</summary>
-    <p>Um segundo codificador independente refez 40 casos sorteados. A concordância, medida pelo kappa de Cohen, ficou assim. A segurança de quem contou é a resposta mais frágil, e convém lê-la com cautela.</p>
+    <p>Um segundo codificador independente refez 40 casos sorteados. A concordância, medida pelo kappa de Cohen, ficou assim. Julgar e Lembrar entraram em dezembro de 2026 e ainda não passaram por essa conferência.</p>
     <table><thead><tr><th>Pergunta</th><th>Kappa</th></tr></thead><tbody id="kappa"></tbody></table>
     <p>Os enquadramentos dos casos são leitura editorial do Projeto Villa e estão abertos a revisão.</p>
   </details>
@@ -265,11 +291,14 @@ footer img{height:16px;opacity:.85}
 var DADOS = null, CASOS = [], IDXC = {}, PORID = {};
 var DESTINO = {aberta:'A verdade veio à tona', parte:'Em parte', escondida:'Segue escondida', semnota:'Sem dados suficientes'};
 var PERG = [
-  {k:'revelacao', q:'Quem contou era de dentro?', a:{1:'Sim, de dentro do país', 0.5:'De dentro e de fora', 0:'Não, só de fora'}},
-  {k:'seguranca', q:'Quem contou ficou seguro?', a:{1:'Sim', 0.5:'Em parte', 0:'Não'}},
-  {k:'reconhecimento', q:'O Estado admitiu?', a:{1:'Sim', 0.5:'Em parte', 0:'Não'}},
-  {k:'arquivos', q:'Os arquivos estão abertos?', a:{1:'Sim', 0.5:'Em parte', 0:'Não'}}
+  {k:'saber', v:'Saber', q:'A sociedade pôde saber?', d:'A verdade veio de dentro do país e os arquivos estão abertos.'},
+  {k:'julgar', v:'Julgar', q:'Alguém foi julgado?', d:'Algum agente do Estado foi condenado pelos tribunais do próprio país.'},
+  {k:'reparar', v:'Reparar', q:'O Estado admitiu e reparou?', d:'Houve pedido de desculpas, lei, sentença ou indenização.'},
+  {k:'lembrar', v:'Lembrar', q:'Dá para lembrar sem medo?', d:'Há memorial ou ensino oficial, e falar do caso não traz punição.'}
 ];
+var KAPPA_ROT = {revelacao:'Saber · quem revelou era de dentro', arquivos:'Saber · arquivos abertos', reconhecimento:'Reparar', seguranca:'Segurança de quem revelou (versão anterior)', julgar:'Julgar', lembrar:'Lembrar'};
+function respTxt(v){ return v == null ? 'Sem informação' : v >= 0.75 ? 'Sim' : v >= 0.25 ? 'Em parte' : 'Não'; }
+function respCls(v){ return v == null ? 'sn' : v >= 0.75 ? 's1' : v >= 0.25 ? 's05' : 's0'; }
 var REC_TXT = {desculpas:'Pedido de desculpas', lei:'Lei', indenizacao:'Indenização', sentenca:'Sentença', comissao:'Comissão oficial', memorial:'Memorial', parcial:'Reconhecimento parcial', negacao:'Negação', nenhum:'Nenhum reconhecimento'};
 var CLS = {SUPORTADO:'Confirmada', IMPRECISO:'Corrigida', INSUFICIENTE:'Sem confirmação', CONTRADITO:'Contradita'};
 var CLS_COR = {SUPORTADO:'var(--verde-veneziana)', IMPRECISO:'var(--ocre-texto)', INSUFICIENTE:'var(--tinta-suave)', CONTRADITO:'var(--vermelho-naipe)'};
@@ -292,16 +321,15 @@ function linkSeguro(url, texto){
 function norm(s){ return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
 function virg(x){ return String(x).replace('.', ','); }
 
-function destinoDe(c){ var i = IDXC[c.id]; var n = i && i.indice; return n == null ? 'semnota' : n >= 67 ? 'aberta' : n >= 34 ? 'parte' : 'escondida'; }
+function destinoDe(c){ var i = IDXC[c.id]; var n = i && i.degraus ? i.degraus.saber : null; return n == null ? "semnota" : n >= 0.75 ? "aberta" : n >= 0.25 ? "parte" : "escondida"; }
 var TIPO_PROC = {julgamento:'Julgamento', acao_civil:'Ação de indenização', comissao:'Comissão ou inquérito', reparacao:'Reparação', tratado:'Tratado', arquivos:'Abertura de arquivos', legislacao:'Lei em tramitação', exumacao:'Busca e identificação de vítimas', outro:'Processo'};
 function regimeDe(c, m){ var i = IDXC[c.id]; if (!i || !i.estados.length) return null; var v = i.estados[0][m]; return v == null ? null : v; }
 
 function respostas(c){
   var i = IDXC[c.id], box = el('div', {class:'resp'});
   PERG.forEach(function(p){
-    var v = i ? i.dims[p.k] : null;
-    var cls = v == null ? 'sn' : v === 1 ? 's1' : v === 0.5 ? 's05' : 's0';
-    box.appendChild(el('div', null, [el('span', {class:'ico ' + cls, 'aria-hidden':'true'}), el('span', null, [el('span', {class:'q', text:p.q}), el('span', {class:'a', text:v == null ? 'Sem informação' : p.a[v]})])]));
+    var v = i && i.degraus ? i.degraus[p.k] : null;
+    box.appendChild(el('div', null, [el('span', {class:'ico ' + respCls(v), 'aria-hidden':'true'}), el('span', null, [el('span', {class:'q', text:p.v + '. ' + p.q}), el('span', {class:'a', text:respTxt(v)})])]));
   });
   return box;
 }
@@ -340,11 +368,11 @@ function montarPassos(){
   var ter = conta(TERRA.map(function(id){ return PORID[id]; }).filter(function(c){ return c && destinoDe(c) !== 'semnota'; }));
   PASSOS = [
     {layout:'todos', cor:false, txt:['Mapeamos ' + CASOS.length + ' crimes de Estado. Genocídios, testes nucleares, fomes, experimentos com pessoas, desaparecimentos e censura, em todos os continentes.', 'Cada ponto é um caso.']},
-    {layout:'todos', cor:true, txt:['Para saber o que veio depois, fizemos quatro perguntas a cada caso. Quem contou a verdade era de dentro do país? Quem contou ficou seguro? O Estado admitiu? Os arquivos estão abertos?', 'Com as respostas, cada ponto ganha uma cor.']},
+    {layout:'todos', cor:true, txt:['Para saber o que veio depois, medimos cada caso em quatro degraus, os mesmos que a ONU usa para avaliar a luta contra a impunidade. A sociedade pôde saber? Alguém foi julgado? O Estado admitiu e reparou? Dá para lembrar sem medo?', 'Com as respostas, cada ponto ganha uma cor.']},
     {layout:'todos', cor:true, destaque:deDentro, txt:['Repare num paradoxo. Os crimes de Estado mais conhecidos do mundo costumam ser os de países onde há instituições que permitem investigar, mesmo quando o próprio governo tenta continuar escondendo.', 'Sabemos de My Lai, da tortura da CIA e dos campos britânicos no Quênia porque jornalistas, juízes e historiadores desses países foram atrás, muitas vezes contra a vontade do governo. Os <b>' + nDentro + '</b> pontos em destaque foram revelados por gente de dentro.']},
     {layout:'imperios', cor:true, grupos:[['mar', 'Impérios pelo mar', MAR], ['terra', 'Impérios por terra', TERRA]], txt:['Com o colonialismo acontece o mesmo. Em 1960 a ONU passou a chamar de colônia o território separado por mar do país que o governa.', 'Impérios que cresceram por terra, como o russo, o chinês e o otomano, chamaram os povos conquistados de províncias internas, e seus crimes ficaram fora do mapa colonial. Dos impérios pelo mar, a verdade veio à tona em <b>' + mar.a + ' de ' + mar.n + '</b> casos. Dos impérios por terra, em <b>' + ter.a + ' de ' + ter.n + '</b>.']},
     {layout:'imperios', cor:true, grupos:[['nuc', 'Testes nucleares na terra dos outros', NUC]], txt:['Até as bombas atômicas foram testadas na terra dos outros. A França no Saara e na Polinésia, os Estados Unidos nas Ilhas Marshall, o Reino Unido na Austrália, a União Soviética no Cazaquistão e a China na terra dos uigures.', 'Quem morava perto raramente foi avisado. As vítimas só foram ouvidas quando houve imprensa e tribunais livres, ou uma janela de abertura, como no Cazaquistão do fim da União Soviética.']},
-    {layout:'crime', cor:true, txt:['Agora separamos os casos pelo regime do país na época do crime, medido por índices internacionais de democracia.', 'Onde havia democracia, a verdade veio à tona em <b>' + epA.a + ' de ' + epA.n + '</b> casos. Onde não havia, em <b>' + epF.a + ' de ' + epF.n + '</b>.']},
+    {layout:'crime', cor:true, txt:['Agora separamos os casos pelo país na época do crime, conforme a independência de seus tribunais e de sua imprensa, medida por índices internacionais.', 'Onde havia democracia, a verdade veio à tona em <b>' + epA.a + ' de ' + epA.n + '</b> casos. Onde não havia, em <b>' + epF.a + ' de ' + epF.n + '</b>.']},
     {layout:'hoje', cor:true, mover:true, txt:['Alguns desses países se abriram depois, como Alemanha, Argentina, Chile, Coreia do Sul e Taiwan.', 'Separando pelo regime de hoje, os <b>' + movers + '</b> casos marcados mudam de lado e levam a verdade junto. A abertura chegou antes da verdade.']},
     {layout:'hoje', cor:true, foco:'fechado', txt:['Onde o regime segue fechado, a verdade veio à tona em só <b>' + hjF.a + ' de ' + hjF.n + '</b> casos, a maioria revelada na breve abertura soviética do fim dos anos 1980.', 'O resto se sabe por fora, por vazamentos, satélites ou quem fugiu. Onde o país é aberto hoje, são <b>' + hjA.a + ' de ' + hjA.n + '</b>.']},
     {layout:'hoje', cor:true, proc:true, destaque:emAnd, txt:['Essa história ainda não acabou. Em <b>' + nAnd + '</b> casos há algo em curso agora, como um julgamento, uma indenização sendo paga, covas sendo abertas ou uma lei em votação. O desfecho ainda pode mudar a cor desses pontos.', 'Onde o país é aberto hoje, os processos correm em casa, em <b>' + andA + '</b> casos. Onde segue fechado, são <b>' + andF.length + '</b>, e em ' + andFora + ' deles quem investiga é um tribunal de fora, na Argentina, na França, em Haia ou na Ucrânia.']},
@@ -430,6 +458,30 @@ function observar(){
   document.querySelectorAll('.passo').forEach(function(s){ io.observe(s); });
   var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(function(){ var i = passoAtual; passoAtual = -1; ativar(Math.max(i, 0)); }, 150); });
   ativar(0);
+}
+
+// ---------- Escada ----------
+function escada(){
+  var FAIXAS = [['fechado', 'Fechado', function(r){ return r < 1 / 3; }], ['meio', 'Intermediário', function(r){ return r >= 1 / 3 && r < 2 / 3; }], ['aberto', 'Aberto', function(r){ return r >= 2 / 3; }]];
+  function media(lista, k){ var v = lista.map(function(c){ var i = IDXC[c.id]; return i && i.degraus ? i.degraus[k] : null; }).filter(function(x){ return x != null; }); return {m:v.length ? Math.round(100 * v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null, n:v.length}; }
+  var box = document.getElementById('escada');
+  PERG.forEach(function(p){
+    var barras = el('div', {class:'barras'}), eixo = el('div', {class:'eixo', 'aria-hidden':'true'});
+    FAIXAS.forEach(function(f){
+      var lista = CASOS.filter(function(c){ var r = regimeDe(c, 'hoje'); return r != null && f[2](r); });
+      var r = media(lista, p.k);
+      var txt = f[1] + ' hoje. ' + p.v + ' em ' + (r.m == null ? 'sem dado' : r.m + ' de 100') + ', média de ' + r.n + ' casos.';
+      var b = el('div', {class:'barra' + (r.n < 20 ? ' pouco' : ''), role:'img', 'aria-label':txt}, [el('b', {text:r.m == null ? '–' : String(r.m)}), el('span', {style:'height:' + (r.m || 0) * 0.82 + '%'})]);
+      b.addEventListener('mousemove', function(e){ dica(e, txt); }); b.addEventListener('mouseleave', function(){ dica(null, ''); });
+      barras.appendChild(b);
+      eixo.appendChild(el('div', null, [f[1], el('small', {text:r.n + ' casos'})]));
+    });
+    box.appendChild(el('div', {class:'painel'}, [el('h3', {text:p.v}), el('p', {class:'q', text:p.q}), barras, eixo]));
+  });
+  var AMB = {democracia:'democracias antigas', abriu:'países que se abriram', fechado:'regimes que seguem fechados'};
+  var j = {}; Object.keys(AMB).forEach(function(a){ j[a] = media(CASOS.filter(function(c){ return c.ambiente === a; }), 'julgar'); });
+  document.getElementById('escada-leitura').textContent = 'Saber, reparar e lembrar sobem com a independência das instituições. Julgar não sobe do mesmo jeito. Quem mais julga são os países que se abriram, com ' + j.abriu.m + ' de 100, porque a democracia nova leva ao banco dos réus os agentes do regime anterior, como na Argentina, no Chile e na Alemanha. As democracias antigas ficam em ' + j.democracia.m + ', quase igual aos regimes que seguem fechados, com ' + j.fechado.m + '. Elas expõem e reparam os próprios crimes, mas raramente condenam os próprios agentes.';
+  document.getElementById('escada-nota').textContent = 'A faixa intermediária tem poucos casos e aparece mais clara. Julgar e Lembrar foram codificados em dezembro de 2026 e ainda não passaram por dupla codificação.';
 }
 
 // ---------- Comparar ----------
@@ -536,6 +588,15 @@ function abrir(id){
     c.fontes_primarias.forEach(function(f){ ul.appendChild(el('li', null, [linkSeguro(f.url, f.titulo || f.url), f.ano ? ' (' + f.ano + ')' : ''])); });
     det.appendChild(el('p', {class:'obs', text:'Fontes principais'})); det.appendChild(ul);
   }
+  if (c.degraus){
+    det.appendChild(el('p', {class:'obs', text:'Julgar e Lembrar'}));
+    [['julgar', 'Julgar'], ['lembrar', 'Lembrar']].forEach(function(par){
+      var g = c.degraus[par[0]]; if (!g || (g.valor == null && !g.nota)) return;
+      var box = el('div', {class:'afirm'}, [el('span', {class:'selo', text:par[1] + ' · ' + respTxt(g.valor)}), el('p', {class:'txt', text:g.nota || ''})]);
+      if (g.fonte){ if (g.fonte.trecho) box.appendChild(el('blockquote', {text:'“' + g.fonte.trecho + '”'})); box.appendChild(el('p', {class:'obs'}, [linkSeguro(g.fonte.url, 'fonte')])); }
+      det.appendChild(box);
+    });
+  }
   det.appendChild(el('p', {class:'obs', text:'Cada afirmação conferida'}));
   c.afirmacoes.forEach(function(a){
     var box = el('div', {class:'afirm', style:'border-color:' + (CLS_COR[a.classificacao] || 'var(--linha)')}, [
@@ -576,7 +637,7 @@ window.addEventListener('hashchange', rota);
 
 function metodo(){
   var k = DADOS_IDX.kappa || {}, tb = document.getElementById('kappa');
-  PERG.forEach(function(p){ if (k[p.k] != null) tb.appendChild(el('tr', null, [el('td', {text:p.q}), el('td', {text:virg(k[p.k])})])); });
+  Object.keys(KAPPA_ROT).forEach(function(key){ if (key in k) tb.appendChild(el('tr', null, [el('td', {text:KAPPA_ROT[key]}), el('td', {text:k[key] == null ? 'ainda não medido' : virg(k[key])})])); });
   if (DADOS_IDX.rho_hoje != null) document.getElementById('rho-txt').textContent = 'A correlação de postos entre o índice de cada caso e o regime de hoje é de ' + virg(DADOS_IDX.rho_hoje) + ', em ' + DADOS_IDX.n_rho + ' pares de caso e país.';
 }
 
@@ -590,7 +651,7 @@ Promise.all([
   CASOS.forEach(function(c){ PORID[c.id] = c; });
   (DADOS_IDX.casos || []).forEach(function(x){ IDXC[x.id] = x; });
   document.getElementById('n-casos').textContent = CASOS.length;
-  montarPassos(); montarPontos(); observar(); comparar(); lista(); metodo(); rota();
+  montarPassos(); montarPontos(); observar(); escada(); comparar(); lista(); metodo(); rota();
 }).catch(function(){
   document.getElementById('lista').appendChild(el('div', {class:'vazio', text:'Não foi possível carregar os dados.'}));
 });

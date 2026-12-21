@@ -16,7 +16,7 @@ def kappa(pares):
     return (po - pe) / (1 - pe) if pe < 1 else 1.0, po, n
 
 
-casos, origem, extra = carregar(sys.argv[1], sys.argv[2])
+casos, origem, extra, _ = carregar(sys.argv[1], sys.argv[2])
 por_id = {c["id"]: c for c in casos}
 seg = [json.loads(l) for l in open(os.path.join(sys.argv[2], "dupla-codificacao-v1.jsonl")) if l.strip()]
 pares = {d: [] for d in DIMS}

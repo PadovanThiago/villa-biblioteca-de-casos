@@ -4,6 +4,12 @@ Regras em docs/livro-de-codigos.md, seção 5. Cada fonte vira posição
 relativa (0 a 1) entre os países do mesmo ano; a nota composta é a média
 das fontes disponíveis. Uso:
     python3 -I tools/regime.py dados-regime/fontes dados-regime/regime.csv
+    python3 -I tools/regime.py dados-regime/fontes dados-regime/regime-instituicoes.csv instituicoes
+
+Com "instituicoes", a régua mede instituições independentes em vez de democracia
+em geral. No V-Dem, média de v2x_rule (Estado de direito, tribunais imparciais)
+e v2x_freexp_altinf (imprensa e expressão livres). No Freedom House, só as
+liberdades civis, que cobrem expressão, associação e Estado de direito.
 """
 import csv, sys, os
 from collections import defaultdict
@@ -37,14 +43,24 @@ def posicoes(valores):
     return out
 
 
+REGUA = "democracia"
+
+
 def ler_vdem(pasta):
     nomes, dados = {}, defaultdict(dict)
     for r in csv.DictReader(open(os.path.join(pasta, "vdem-v16-recorte.csv"))):
-        if r["v2x_libdem"] in ("", "NA"):
-            continue
         a, p = int(float(r["year"])), r["country_text_id"]
+        if REGUA == "instituicoes":
+            vs = [r[k] for k in ("v2x_rule", "v2x_freexp_altinf")]
+            if any(v in ("", "NA") for v in vs):
+                continue
+            v = sum(map(float, vs)) / 2
+        else:
+            if r["v2x_libdem"] in ("", "NA"):
+                continue
+            v = float(r["v2x_libdem"])
         nomes[p] = r["country_name"]
-        dados[a][p] = float(r["v2x_libdem"])
+        dados[a][p] = v
     return nomes, dados
 
 
@@ -69,14 +85,17 @@ def ler_fh(pasta, nomes_vdem):
                 ano = int(ano.split("-")[-1][-4:]) if ano[-4:].isdigit() else None
             pr, cl = lin[c], lin[c + 1] if c + 1 < len(lin) else None
             if ano and isinstance(pr, (int, float)) and isinstance(cl, (int, float)):
-                dados[int(ano)][p] = 14 - (pr + cl)  # maior = mais livre
+                dados[int(ano)][p] = (8 - cl) if REGUA == "instituicoes" else 14 - (pr + cl)  # maior = mais livre
     # 2025: pontuação agregada publicada pela OWID (direitos políticos + liberdades civis)
     soma = defaultdict(float); n = defaultdict(int)
-    for arq, col in (("political-rights-score-fh.csv", "polrights_score"), ("civil-liberties-score-fh.csv", "civlibs_score")):
+    arqs = (("political-rights-score-fh.csv", "polrights_score"), ("civil-liberties-score-fh.csv", "civlibs_score"))
+    if REGUA == "instituicoes":
+        arqs = arqs[1:]
+    for arq, col in arqs:
         for r in csv.DictReader(open(os.path.join(pasta, arq))):
             if r["year"] == "2025" and r["code"] and not r["code"].startswith("OWID") and r[col]:
                 soma[r["code"]] += float(r[col]); n[r["code"]] += 1
-    dados[2025] = {p: v for p, v in soma.items() if n[p] == 2}
+    dados[2025] = {p: v for p, v in soma.items() if n[p] == len(arqs)}
     return dados
 
 
@@ -114,4 +133,6 @@ def main(pasta, saida):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 3:
+        REGUA = sys.argv[3]
     main(sys.argv[1], sys.argv[2])
