@@ -1,0 +1,6 @@
+- id `iraque` | Iraque | Reino Unido e Estados Unidos, 2003 | conjunto: Invasões julgadas em casa | texto do mapa: O relatório Chilcot, de 2016, desmontou a justificativa britânica. Os Estados Unidos não tiveram investigação equivalente.
+- id `chechenia` | Chechênia | Rússia, 1994 a 2009 | conjunto: Invasões julgadas em casa | texto do mapa: A cobertura foi livre na primeira guerra e cada vez mais fechada na segunda. Anna Politkovskaia foi morta em 2006.
+- id `crimeia-e-donbas` | Crimeia e Donbas | Rússia na Ucrânia, desde 2014 | conjunto: Invasões julgadas em casa | texto do mapa: A participação russa foi negada por anos e documentada por investigação aberta, como no caso do voo MH17.
+- id `doping-na-alemanha-oriental` | Doping na Alemanha Oriental | Alemanha Oriental, 1974 a 1989 | conjunto: Doping de Estado | texto do mapa: Os arquivos da Stasi provaram o programa e houve julgamentos de treinadores e médicos em 2000.
+- id `doping-em-sochi` | Doping em Sochi | Rússia, 2011 a 2015 | conjunto: Doping de Estado | texto do mapa: O ex-diretor do laboratório, Grigory Rodchenkov, fugiu para os Estados Unidos e contou tudo. O relatório McLaren confirmou.
+- id `nadadores-chineses` | Nadadores chineses | China, 2021 | conjunto: Doping de Estado | texto do mapa: Testes positivos foram aceitos como contaminação e só vieram à tona por reportagem estrangeira em 2024.

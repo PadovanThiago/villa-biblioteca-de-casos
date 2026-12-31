@@ -1,0 +1,23 @@
+@font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Variable.woff2") format("woff2");font-weight:200 800;font-style:normal}
+@font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Italic-Variable.woff2") format("woff2");font-weight:200 800;font-style:italic}
+@font-face{font-family:"Archivo";src:url("fonts/Archivo-Variable.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"Courier Prime";src:url("fonts/CourierPrime-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Courier Prime";src:url("fonts/CourierPrime-Bold.woff2") format("woff2");font-weight:700}
+:root{--papel:#f3ebdd;--papel2:#e8dcc6;--tinta:#1e1a16;--suave:#5e5547;--linha:#cdbfa6;--ocre:#c19440;--ocretx:#7a5718;--verde:#415e3a;--violeta:#55478a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:2000px;height:1125px;background:var(--papel);color:var(--tinta);overflow:hidden}
+.pg{position:absolute;inset:0;padding:0 107px}
+.top{position:absolute;left:107px;right:107px;top:86px;display:flex;justify-content:space-between;align-items:center}
+.rot{font:700 20px/24px Archivo,sans-serif;letter-spacing:3.2px;text-transform:uppercase;color:var(--suave);display:flex;align-items:center;gap:14px}
+.rot img{width:24px;height:24px}
+.data{font:700 18px/20px "Courier Prime",monospace;letter-spacing:2px;color:var(--violeta)}
+h1{position:absolute;left:107px;right:107px;top:128px;font:500 68px/80px Newsreader,serif;font-variation-settings:"opsz" 72;letter-spacing:-.6px}
+.sub{position:absolute;left:107px;top:228px;font:italic 400 30px/40px Newsreader,serif;color:var(--suave)}
+.foot{position:absolute;left:107px;right:107px;top:986px;border-top:2px solid var(--linha);padding-top:30px;display:flex;justify-content:space-between;align-items:center}
+.fonte{font:400 23px/30px Newsreader,serif;color:var(--suave)}
+.foot img{height:36px}
+.lab{font:700 20px/24px Archivo,sans-serif;letter-spacing:3px;text-transform:uppercase}
+.mono{font:400 18px/22px "Courier Prime",monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--suave)}
+.serif{font-family:Newsreader,serif}
+.it{font-style:italic;color:var(--suave)}
+.big{font:700 96px/1 Archivo,sans-serif;letter-spacing:-2px}
