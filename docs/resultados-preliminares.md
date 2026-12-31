@@ -1,5 +1,7 @@
 # Índice de Memória Aberta: resultados preliminares
 
+> Estes números são da primeira versão do índice, com quatro dimensões. Desde 21/12/2026 o site usa a versão em quatro degraus, descrita na seção 8 do livro de códigos.
+
 20/12/2026. Livro de códigos versão 0.4. Regime medido por V-Dem 16 e Freedom House; o EIU ainda não entrou.
 
 ## Cobertura

@@ -8,6 +8,12 @@ Biblioteca interativa de casos do Projeto Villa. Compara 151 crimes de Estado pe
 - O visual segue o sistema do Villa (tokens em `assets/tokens.css`, fontes em `fonts/`).
 - Para testar, sirva a pasta (`python3 -m http.server`) e abra no navegador, porque o `fetch` dos dados não funciona em `file://`.
 
+## Índice de Memória Aberta
+- Dá a cada caso uma nota em quatro degraus (Saber, Julgar, Reparar, Lembrar) e compara essa nota com o regime do Estado responsável. As regras estão em `docs/livro-de-codigos.md`, e os quatro degraus na seção 8.
+- `codificacao/` guarda a codificação dos casos, com fonte e trecho, a dupla codificação e os processos ainda em andamento.
+- `dados-regime/` guarda as séries do V-Dem 16 e do Freedom House (em `fontes/`) e as tabelas geradas por `tools/regime.py`, `tools/regime-por-caso.py` e `tools/indice.py`. O EIU ainda não entrou.
+- `data/indice.json`, usado pelo site, é gerado por `tools/indice-json.py`.
+
 ## Regras editoriais
 - Só entra na ficha o que tem fonte. Campo sem fonte fica vazio.
 - Fontes primárias vêm antes de trabalhos acadêmicos, que vêm antes da imprensa. Enciclopédias não contam como confirmação.
