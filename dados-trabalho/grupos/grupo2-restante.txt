@@ -1,0 +1,9 @@
+- id `andijan` | Andijan | Uzbequistão, 2005 | conjunto: Massacres de repressão interna | texto do mapa: O governo falou em menos de 200 mortos e testemunhas falam em centenas a mais. Nunca houve investigação independente.
+- id `zhanaozen` | Zhanaozen | Cazaquistão, 2011 | conjunto: Massacres de repressão interna | texto do mapa: Petroleiros em greve foram mortos a tiros pela polícia, e quem documentou o caso foi preso.
+- id `sars` | SARS | China, 2002 a 2003 | conjunto: Sangue contaminado e epidemias | SÓ FICHA (auditoria já feita em auditoria.jsonl)
+- id `covid-em-wuhan` | Covid em Wuhan | China, 2019 a 2020 | conjunto: Sangue contaminado e epidemias | SÓ FICHA (auditoria já feita em auditoria.jsonl)
+- id `aids-pela-venda-de-plasma-em-henan` | Aids pela venda de plasma em Henan | China, anos 1990 | conjunto: Sangue contaminado e epidemias | SÓ FICHA (auditoria já feita em auditoria.jsonl)
+- id `aids-no-hospital-de-elista` | Aids no hospital de Elista | União Soviética, 1988 | conjunto: Sangue contaminado e epidemias | SÓ FICHA (auditoria já feita em auditoria.jsonl)
+- id `sangue-contaminado` | Sangue contaminado | França, 1984 a 1985 | conjunto: Sangue contaminado e epidemias | SÓ FICHA (auditoria já feita em auditoria.jsonl)
+- id `infected-blood` | Infected Blood | Reino Unido, anos 1970 a 1990 | conjunto: Sangue contaminado e epidemias | SÓ FICHA (auditoria já feita em auditoria.jsonl)
+- id `vaca-louca` | Vaca louca | Reino Unido, 1986 a 1996 | conjunto: Sangue contaminado e epidemias | SÓ FICHA (auditoria já feita em auditoria.jsonl)
